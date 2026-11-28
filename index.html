@@ -1,2113 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portofolio | randkurn</title>
-    <meta
-      name="description"
-      content="Mechatronics & AI Engineer | Web Developer | Content Creator"
-    />
-      <!-- 
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./logo.png" type="image/svg+xml">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Preload critical assets -->
-    <link rel="preload" as="image" href="./assets/images/hero-banner.jpeg" />
-    <link rel="preload" as="image" href="./assets/images/design1.png" />
-    <link rel="preload" as="image" href="./assets/images/design2.png" />
-    <link rel="preload" as="image" href="./assets/images/design3.png" />
-    <link rel="preload" as="image" href="./assets/images/photography1.jpg" />
-    <link rel="preload" as="image" href="./assets/images/photography2.jpg" />
-    <link rel="preload" as="image" href="./assets/images/photography3.jpg" />
-    <link rel="preload" as="image" href="./assets/images/photography4.jpg" />
-    <link rel="preload" as="image" href="./assets/images/photography5.jpg" />
-    <link
-      rel="preload"
-      as="image"
-      href="./assets/images/thumbnailvideography1.jpg"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="./assets/images/thumbnailvideography2.jpeg"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="https://i.ytimg.com/vi/x-JSL6jqlRI/maxresdefault.jpg"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="https://i.ytimg.com/vi/IXCQB5OAgLk/maxresdefault.jpg"
-    />
-
-    <link rel="stylesheet" href="./assets/css/style.css" />
-    <link rel="stylesheet" href="./assets/font/font.css" />
-
-    <style>
-      /* Preloader Styles */
-      .preloader {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background-color: #000;
-        box-shadow: inset 55vw 0 0 0 #fff, inset -55vw 0 0 0 #fff;
-        display: grid;
-        place-items: center;
-        z-index: 9999;
-        transition: 300ms ease;
-      }
-
-      .preloader.loaded {
-        transition: 300ms ease 500ms;
-        pointer-events: none;
-        box-shadow: inset 0 0 0 0 #fff, inset 0 0 0 0 #fff;
-        opacity: 0;
-        visibility: hidden;
-      }
-
-      .preloader .line {
-        width: 1px;
-        height: 100%;
-        background-color: #fb923c;
-        transition: 0.5s ease;
-        animation: loading 1000ms linear forwards;
-      }
-
-      @keyframes loading {
-        0% {
-          transform: scaleY(0);
-        }
-        100% {
-          transform: scaleY(0.3);
-        }
-      }
-
-      .preloader.loaded .line {
-        animation: loaded 500ms ease forwards;
-      }
-
-      @keyframes loaded {
-        0% {
-          transform: scaleY(0.3);
-        }
-        100% {
-          transform: scaleY(1);
-          opacity: 0;
-        }
-      }
-
-      /* Pill Shape Banner Styles */
-      .banner-outline {
-        position: relative;
-        max-width: max-content;
-        margin-inline: auto;
-      }
-
-      .banner-outline::after {
-        content: "";
-        position: absolute;
-        top: 20px;
-        right: 0;
-        width: 100%;
-        height: 100%;
-        outline: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 500px;
-        z-index: -1;
-      }
-
-      .hero-banner {
-        position: relative;
-        border-radius: 500px;
-        overflow: hidden;
-        aspect-ratio: 500 / 680;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-        border: 1px solid var(--glass-border);
-      }
-
-      .hero-banner::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to top, #000 0%, transparent 40%);
-        opacity: 0.7;
-        pointer-events: none;
-      }
-
-      .banner-outline .span {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 1.2rem;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: white;
-        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        min-width: max-content;
-        z-index: 2;
-      }
-
-      [data-tilt] {
-        transition: transform 1000ms cubic-bezier(0.03, 0.98, 0.52, 0.99) 0s;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      :root {
-        --primary-gradient: linear-gradient(135deg, #2d3436 0%, #000000 100%);
-        --secondary-gradient: linear-gradient(135deg, #434343 0%, #000000 100%);
-        --accent-gradient: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-        --glass-bg: rgba(255, 255, 255, 0.05);
-        --glass-border: rgba(255, 255, 255, 0.1);
-        --text-primary: #ffffff;
-        --text-secondary: rgba(255, 255, 255, 0.7);
-      }
-
-      body {
-        font-family: "Inter", sans-serif;
-        background: linear-gradient(
-          135deg,
-          #0a0a0a 0%,
-          #1a1a1a 25%,
-          #2d2d2d 50%,
-          #1a1a1a 75%,
-          #0a0a0a 100%
-        );
-        color: var(--text-primary);
-        line-height: 1.6;
-        overflow-x: hidden;
-        min-height: 100vh;
-      }
-
-      /* Animated Background */
-      body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(
-            circle at 20% 50%,
-            rgba(80, 80, 80, 0.15),
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 80%,
-            rgba(60, 60, 60, 0.15),
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 40% 20%,
-            rgba(70, 70, 70, 0.15),
-            transparent 50%
-          );
-        animation: backgroundShift 15s ease infinite;
-        z-index: -1;
-      }
-
-      @keyframes backgroundShift {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.8;
-        }
-      }
-
-      /* Glass Container */
-      .glass {
-        background: var(--glass-bg);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid var(--glass-border);
-        border-radius: 20px;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-      }
-
-      /* Header */
-      header {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        padding: 1.5rem 5%;
-        z-index: 1000;
-        transition: all 0.3s ease;
-      }
-
-      header.scrolled {
-        background: rgba(20, 20, 20, 0.9);
-        backdrop-filter: blur(20px);
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-      }
-
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .logo {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: #d1d5db;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2.5rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--text-primary);
-        text-decoration: none;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        position: relative;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -5px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--accent-gradient);
-        transition: width 0.3s ease;
-      }
-
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      .cta-button {
-        padding: 0.8rem 2rem;
-        background: var(--accent-gradient);
-        border: none;
-        border-radius: 50px;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-block;
-      }
-
-      .cta-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
-      }
-
-      /* Hero Section */
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8rem 5% 4rem;
-        position: relative;
-      }
-
-      .hero-content {
-        max-width: 1400px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: center;
-      }
-
-      .hero-text h1 {
-        font-size: 4rem;
-        font-weight: 800;
-        margin-bottom: 1rem;
-        line-height: 1.2;
-        background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .hero-text .subtitle {
-        font-size: 1.5rem;
-        color: var(--text-secondary);
-        margin-bottom: 1rem;
-        font-weight: 500;
-      }
-
-      .hero-text .description {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        margin-bottom: 2rem;
-        line-height: 1.8;
-      }
-
-      .contact-info {
-        display: flex;
-        flex-direction: column;
-        gap: 0.8rem;
-        margin-bottom: 2rem;
-      }
-
-      .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        color: var(--text-secondary);
-      }
-
-      .contact-item ion-icon {
-        font-size: 1.3rem;
-        color: #fb923c;
-      }
-
-      .hero-buttons {
-        display: flex;
-        gap: 1.5rem;
-        flex-wrap: wrap;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        padding: 1rem 2.5rem;
-        border-radius: 50px;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        transition: all 0.3s ease;
-        border: none;
-        cursor: pointer;
-      }
-
-      .btn-primary {
-        background: var(--accent-gradient);
-        color: white;
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 15px 35px rgba(249, 115, 22, 0.4);
-      }
-
-      .btn-secondary {
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border: 1px solid var(--glass-border);
-        color: white;
-      }
-
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.2);
-        transform: translateY(-3px);
-      }
-
-      /* Preloader Styles */
-      .preloader {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background-color: #000;
-        box-shadow: inset 55vw 0 0 0 #fff, inset -55vw 0 0 0 #fff;
-        display: grid;
-        place-items: center;
-        z-index: 9999;
-        transition: 300ms ease;
-      }
-
-      .preloader.loaded {
-        transition: 300ms ease 500ms;
-        pointer-events: none;
-        box-shadow: inset 0 0 0 0 #fff, inset 0 0 0 0 #fff;
-        opacity: 0;
-        visibility: hidden;
-      }
-
-      .preloader .line {
-        width: 1px;
-        height: 100%;
-        background-color: #fb923c;
-        transition: 0.5s ease;
-        animation: loading 1000ms linear forwards;
-      }
-
-      @keyframes loading {
-        0% {
-          transform: scaleY(0);
-        }
-        100% {
-          transform: scaleY(0.3);
-        }
-      }
-
-      .preloader.loaded .line {
-        animation: loaded 500ms ease forwards;
-      }
-
-      @keyframes loaded {
-        0% {
-          transform: scaleY(0.3);
-        }
-        100% {
-          transform: scaleY(1);
-          opacity: 0;
-        }
-      }
-
-      /* Pill Shape Banner Styles */
-      .banner-outline {
-        position: relative;
-        max-width: max-content;
-        margin-inline: auto;
-      }
-
-      .banner-outline::after {
-        content: "";
-        position: absolute;
-        top: 20px;
-        right: 0;
-        width: 100%;
-        height: 100%;
-        outline: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 500px;
-        z-index: -1;
-      }
-
-      .hero-banner {
-        position: relative;
-        border-radius: 500px;
-        overflow: hidden;
-        aspect-ratio: 500 / 680;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-        border: 1px solid var(--glass-border);
-      }
-
-      .hero-banner::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to top, #000 0%, transparent 40%);
-        opacity: 0.7;
-        pointer-events: none;
-      }
-
-      .banner-outline .span {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 1.2rem;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: white;
-        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        min-width: max-content;
-        z-index: 2;
-      }
-
-      [data-tilt] {
-        transition: transform 1000ms cubic-bezier(0.03, 0.98, 0.52, 0.99) 0s;
-      }
-
-      .hero-image {
-        position: relative;
-      }
-
-      .profile-card {
-        padding: 2rem;
-        animation: float 6s ease-in-out infinite;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-20px);
-        }
-      }
-
-      .profile-img {
-        width: 100%;
-        max-width: 450px;
-        border-radius: 30px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      }
-
-      /* Section Styles */
-      section {
-        padding: 5rem 5%;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .section-title {
-        font-size: 3rem;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 3rem;
-        background: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      /* Experience Section */
-      .timeline {
-        position: relative;
-        padding: 2rem 0;
-      }
-
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 2px;
-        height: 100%;
-        background: var(--accent-gradient);
-      }
-
-      .timeline-item {
-        margin-bottom: 3rem;
-        position: relative;
-      }
-
-      .timeline-content {
-        padding: 2rem;
-        width: calc(50% - 40px);
-        position: relative;
-      }
-
-      .timeline-item:nth-child(odd) .timeline-content {
-        margin-left: auto;
-      }
-
-      .timeline-dot {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 20px;
-        height: 20px;
-        background: var(--accent-gradient);
-        border-radius: 50%;
-        border: 4px solid #1a1a1a;
-        z-index: 1;
-      }
-
-      .timeline-content h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-        color: #f97316;
-      }
-
-      .timeline-content .company {
-        font-weight: 600;
-        margin-bottom: 0.3rem;
-      }
-
-      .timeline-content .date {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .timeline-content ul {
-        list-style: none;
-        padding-left: 0;
-      }
-
-      .timeline-content li {
-        margin-bottom: 0.5rem;
-        padding-left: 1.5rem;
-        position: relative;
-      }
-
-      .timeline-content li::before {
-        content: "▹";
-        position: absolute;
-        left: 0;
-        color: #f97316;
-        font-weight: bold;
-      }
-
-      /* Skills Section */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
-      }
-
-      .skill-card {
-        padding: 2rem;
-        text-align: center;
-        transition: all 0.3s ease;
-      }
-
-      .skill-card:hover {
-        transform: translateY(-10px);
-      }
-
-      .skill-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        background: var(--accent-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .skill-card h3 {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-      }
-
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        justify-content: center;
-      }
-
-      .tag {
-        padding: 0.4rem 1rem;
-        background: rgba(156, 163, 175, 0.15);
-        border: 1px solid rgba(156, 163, 175, 0.3);
-        border-radius: 20px;
-        font-size: 0.85rem;
-      }
-
-      /* Projects Section */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 2rem;
-      }
-
-      .project-card {
-        padding: 2rem;
-        transition: all 0.3s ease;
-        cursor: pointer;
-      }
-
-      .project-card:hover {
-        transform: translateY(-10px);
-      }
-
-      .project-year {
-        color: #f97316;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-      }
-
-      .project-card h3 {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-        line-height: 1.4;
-      }
-
-      .video-thumbnail {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 15px;
-        margin-bottom: 1rem;
-        transition: all 0.3s ease;
-      }
-
-      .video-card:hover .video-thumbnail {
-        transform: scale(1.05);
-      }
-
-      .video-card {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .play-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 200px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 15px;
-        transition: all 0.3s ease;
-      }
-
-      .video-card:hover .play-overlay {
-        background: rgba(0, 0, 0, 0.5);
-      }
-
-      .play-icon {
-        font-size: 4rem;
-        color: white;
-        opacity: 0.9;
-      }
-
-      /* Portfolio Carousel */
-      .portfolio-carousel-container {
-        position: relative;
-        padding: 0 50px;
-      }
-
-      .portfolio-carousel {
-        display: flex;
-        gap: 2rem;
-        overflow-x: hidden;
-        overflow-y: hidden;
-        scroll-behavior: smooth;
-        padding: 1rem 0;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-
-      .portfolio-carousel::-webkit-scrollbar {
-        display: none;
-      }
-
-      .carousel-item {
-        flex: 0 0 350px;
-        min-width: 350px;
-      }
-
-      /* Carousel Navigation Arrows */
-      .carousel-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-        border: none;
-        border-radius: 50%;
-        color: white;
-        font-size: 1.5rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10;
-        transition: all 0.3s ease;
-      }
-
-      .carousel-nav:hover {
-        transform: translateY(-50%) scale(1.1);
-        box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
-      }
-
-      .carousel-nav.prev {
-        left: 0;
-      }
-
-      .carousel-nav.next {
-        right: 0;
-      }
-
-      /* Carousel Dots */
-      .carousel-dots {
-        display: flex;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-top: 1.5rem;
-      }
-
-      .carousel-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
-        border: none;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .carousel-dot.active {
-        background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-        width: 30px;
-        border-radius: 5px;
-      }
-
-      .carousel-dot:hover {
-        background: rgba(249, 115, 22, 0.6);
-      }
-
-      @media (max-width: 768px) {
-        .carousel-item {
-          flex: 0 0 280px;
-          min-width: 280px;
-        }
-
-        .portfolio-carousel-container {
-          padding: 0 30px;
-        }
-
-        .carousel-nav {
-          width: 35px;
-          height: 35px;
-          font-size: 1.2rem;
-        }
-      }
-
-      /* Leadership Section */
-      .leadership-grid {
-        display: grid;
-        gap: 2rem;
-      }
-
-      .leadership-card {
-        padding: 2rem;
-        transition: all 0.3s ease;
-      }
-
-      .leadership-card:hover {
-        transform: translateX(10px);
-      }
-
-      .leadership-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: start;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      .leadership-title h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.3rem;
-        color: #f97316;
-      }
-
-      .leadership-role {
-        font-weight: 600;
-        color: var(--text-secondary);
-      }
-
-      .leadership-date {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-      }
-
-      /* Certifications */
-      .cert-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .cert-card {
-        padding: 1.5rem;
-        display: flex;
-        align-items: start;
-        gap: 1rem;
-        transition: all 0.3s ease;
-      }
-
-      .cert-card:hover {
-        transform: scale(1.05);
-      }
-
-      .cert-icon {
-        font-size: 2.5rem;
-        color: #f97316;
-      }
-
-      .cert-info h4 {
-        font-size: 1.1rem;
-        margin-bottom: 0.3rem;
-      }
-
-      .cert-issuer {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-      }
-
-      /* Footer */
-      footer {
-        text-align: center;
-        padding: 3rem 5%;
-        background: rgba(0, 0, 0, 0.2);
-        backdrop-filter: blur(10px);
-      }
-
-      .social-links {
-        display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        margin-bottom: 2rem;
-      }
-
-      .social-link {
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--glass-bg);
-        border: 1px solid var(--glass-border);
-        border-radius: 50%;
-        color: white;
-        font-size: 1.5rem;
-        transition: all 0.3s ease;
-      }
-
-      .social-link:hover {
-        background: var(--accent-gradient);
-        transform: translateY(-5px);
-      }
-
-      /* Responsive Design */
-      @media (max-width: 1024px) {
-        .hero-content {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-
-        .hero-text h1 {
-          font-size: 3rem;
-        }
-
-        .hero-buttons {
-          justify-content: center;
-        }
-
-        .contact-info {
-          align-items: center;
-        }
-
-        .timeline::before {
-          left: 0;
-        }
-
-        .timeline-content {
-          width: calc(100% - 40px);
-          margin-left: 40px !important;
-        }
-
-        .timeline-dot {
-          left: 0;
-          transform: translateX(0);
-        }
-
-        .nav-links {
-          display: none;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .hero-text h1 {
-          font-size: 2.5rem;
-        }
-
-        .section-title {
-          font-size: 2rem;
-        }
-
-        .projects-grid,
-        .skills-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      /* Fullscreen Modal */
-      .modal {
-        display: none;
-        position: fixed;
-        z-index: 2000;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.95);
-        backdrop-filter: blur(10px);
-        justify-content: center;
-        align-items: center;
-      }
-
-      .modal-content {
-        max-width: 90%;
-        max-height: 90%;
-        object-fit: contain;
-        border-radius: 10px;
-        box-shadow: 0 0 50px rgba(249, 115, 22, 0.3);
-      }
-
-      .close-modal {
-        position: absolute;
-        top: 30px;
-        right: 30px;
-        color: white;
-        font-size: 3rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .close-modal:hover {
-        color: #f97316;
-        transform: scale(1.1);
-      }
-      /* Scroll Animation */
-      .fade-in {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-      }
-
-      .fade-in.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Preloader -->
-    <div class="preloader" data-preloader>
-      <span class="line"></span>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Randy Kurniawan · Mechatronics & AI</title>
+<meta name="description" content="Mechatronics and AI engineering student at Universitas Pendidikan Indonesia. Sensor systems, web apps, and design. Second runner-up, COMPSPHERE 12 International Web3 Hackathon.">
+<meta property="og:title" content="Muhammad Randy Kurniawan · Mechatronics & AI">
+<meta property="og:description" content="Sensor systems, web apps, and design. Open to internships.">
+<meta property="og:url" content="https://randkurn.xyz">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://randkurn.xyz">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315151a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ff5a1f' text-anchor='middle'%3Erk%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Randy Kurniawan","url":"https://randkurn.xyz","email":"mailto:randy@upi.edu","jobTitle":"Mechatronics & AI Engineering Student","affiliation":{"@type":"CollegeOrUniversity","name":"Universitas Pendidikan Indonesia"},"sameAs":["https://www.linkedin.com/in/randkurn","https://github.com/randkurn"]}
+</script>
+<style>
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#15151a; --ink-2:#4a4a55; --ink-3:#8a8a95;
+  --line:#e3e1da; --accent:#ff5a1f; --accent-ink:#c2410c; --dark:#15151a;
+  --radius:14px; --max:1120px;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--f-head);line-height:1.1;letter-spacing:-.02em}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--f-mono);font-weight:500;text-decoration:none;font-size:15px}
+.logo b{color:var(--accent)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-size:14px;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{padding-top:88px;padding-bottom:64px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin:24px 0 20px;max-width:900px}
+.hero h1 span{color:var(--ink-3)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:640px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+.facts div{background:var(--card);padding:20px}
+.facts strong{display:block;font-family:var(--f-head);font-size:26px;letter-spacing:-.02em}
+.facts span{color:var(--ink-2);font-size:14px}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-head .mono{color:var(--ink-3)}
+.kicker{color:var(--accent-ink);display:block;margin-bottom:10px}
+
+/* featured */
+.featured{display:grid;grid-template-columns:1.2fr 1fr;background:var(--dark);color:#f1f1f3;border-radius:20px;overflow:hidden}
+.featured .body{padding:40px}
+.featured .badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 10px;border-radius:6px}
+.featured h3{font-size:clamp(30px,3.4vw,42px);margin:18px 0 14px}
+.featured p{color:#b9b9c3;max-width:520px}
+.featured .tags{margin-top:20px}
+.featured .tags span{border-color:#3a3a44;color:#c9c9d1}
+.featured .links{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.featured .btn{border-color:#f1f1f3;color:#f1f1f3}
+.featured .btn.primary{background:var(--accent);border-color:var(--accent)}
+.featured .visual{position:relative;background:radial-gradient(120% 90% at 80% 10%,#ff5a1f 0%,#7c3aed 45%,#15151a 80%);min-height:320px;display:flex;align-items:flex-end;padding:32px}
+.chain{display:flex;gap:10px;align-items:center}
+.chain i{display:block;width:54px;height:54px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);position:relative}
+.chain i+i::before{content:"";position:absolute;left:-12px;top:50%;width:10px;height:1.5px;background:rgba(255,255,255,.7)}
+.visual .mono{position:absolute;top:28px;left:32px;color:rgba(255,255,255,.8)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--f-mono);font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink-2)}
+
+/* project grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:500 13px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--ink);transform:translateY(-2px)}
+.proj .top{display:flex;justify-content:space-between;color:var(--ink-3)}
+.proj h3{font-size:19px;letter-spacing:-.01em}
+.proj p{color:var(--ink-2);font-size:14.5px;flex:1}
+.proj.hide{display:none}
+
+/* experience */
+.timeline{display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job:first-child{padding-top:0}
+.job .when{color:var(--ink-3)}
+.job h3{font-size:20px}
+.job .org{color:var(--ink-2);margin:2px 0 10px}
+.job ul{padding-left:18px;color:var(--ink-2);font-size:15px}
+.job li+li{margin-top:4px}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.role .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-mono);font-weight:500;color:var(--accent-ink)}
+.role h3{font-size:17px;letter-spacing:-.01em}
+.role p{color:var(--ink-2);font-size:14.5px;margin-top:4px}
+.events{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.event{border-top:2px solid var(--ink);padding-top:14px}
+.event .mono{color:var(--ink-3)}
+.event h4{font-family:var(--f-head);font-size:17px;margin:6px 0}
+.event p{font-size:14px;color:var(--ink-2)}
+
+/* design gallery */
+.gallery{columns:4 220px;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;background:#111;cursor:zoom-in;position:relative}
+.gallery img{width:100%;height:auto;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
+.gallery figure:hover figcaption{opacity:1}
+.gallery figure.hide{display:none}
+.lightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:92vw;border-radius:8px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h3{font-size:15px;margin-bottom:12px}
+.certs{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cert b{font-weight:600;font-size:15px}
+.cert span{color:var(--ink-2);font-size:14px;display:block}
+.cert .mono{color:var(--ink-3);white-space:nowrap}
+
+/* contact */
+.contact{background:var(--dark);color:#f1f1f3;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{color:#b9b9c3;margin-top:14px;max-width:480px}
+.contact ul{list-style:none;display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2e2e36;text-decoration:none}
+.contact a:hover{color:var(--accent)}
+footer{padding:40px 0;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul li a{display:block;padding:14px 24px}
+  .menu-btn{display:block}
+  .nav .cta{display:none}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .featured,.contact{grid-template-columns:1fr}
+  .featured .visual{min-height:200px}
+  .grid,.skills{grid-template-columns:repeat(2,1fr)}
+  .roles{grid-template-columns:1fr}
+  .events{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .contact{padding:36px}
+}
+@media (max-width:560px){
+  .grid,.skills,.events{grid-template-columns:1fr}
+  .featured .body{padding:28px}
+  .hero{padding-top:56px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">randkurn<b>.</b>xyz</a>
+    <ul id="menu">
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a class="cta" href="#contact">Contact</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <span class="status mono"><i class="dot"></i>Open to internships</span>
+  <h1>Muhammad Randy Kurniawan <span>builds sensor systems, web apps, and the visuals that sell them.</span></h1>
+  <p class="lead">I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, Kampus Purwakarta. My work moves between hardware prototypes, Laravel websites for clients, and campaign design for campus events.</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/CV_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener">Download CV</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="mailto:randy@upi.edu">randy@upi.edu</a>
+  </div>
+
+  <div class="facts">
+    <div><strong>2nd Runner-up</strong><span>COMPSPHERE 12 International Web3 Hackathon</span></div>
+    <div><strong>3.85 / 4.00</strong><span>GPA, Mechatronics &amp; AI, UPI</span></div>
+    <div><strong>Google</strong><span>Student Ambassador, 2026 Batch 2</span></div>
+    <div><strong>190+</strong><span>incoming officers trained, HIMATRONIKA-AI Leaders' Prep</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected projects</h2>
+      <span class="mono">2023 to 2026</span>
     </div>
 
-    <!-- Header -->
-    <header id="header">
-      <nav>
-        <div class="logo">randkurn.</div>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#design-portfolio">Portfolio</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-        </ul>
-        <a href="https://wa.me/6281398544575" class="cta-button" target="_blank"
-          >Get in Touch</a
-        >
-      </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1>Muhammad Randy Kurniawan</h1>
-          <p class="subtitle">
-            Mechatronics & Artificial Intelligence Engineer
-          </p>
-          <p class="description">
-            Passionate about building innovative solutions at the intersection
-            of robotics, AI, and web development. Currently pursuing Bachelor's
-            in Mechatronics AI with a 3.80 GPA.
-          </p>
-
-          <div class="contact-info">
-            <div class="contact-item">
-              <ion-icon name="mail-outline"></ion-icon>
-              <span>randy@upi.edu</span>
-            </div>
-            <div class="contact-item">
-              <ion-icon name="call-outline"></ion-icon>
-              <span>+62 813 9854 4575</span>
-            </div>
-            <div class="contact-item">
-              <ion-icon name="globe-outline"></ion-icon>
-              <span>randkurn.github.io</span>
-            </div>
-          </div>
-
-          <div class="hero-buttons">
-            <a
-              href="https://drive.google.com/file/d/19wMXB8_Mm9iYioIbuUHcYac20EwFmaYs/view?usp=sharing"
-              class="btn-primary"
-              target="_blank"
-            >
-              <span>Download CV</span>
-              <ion-icon name="download-outline"></ion-icon>
-            </a>
-            <a
-              href="https://wa.me/6281398544575"
-              class="btn-secondary"
-              target="_blank"
-            >
-              <span>Contact Me</span>
-              <ion-icon name="logo-whatsapp"></ion-icon>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-image">
-          <div class="banner-outline fade-in" style="transition-delay: 0.4s">
-            <div class="hero-banner has-after" data-tilt>
-              <img
-                src="./assets/images/hero-banner.jpeg"
-                width="500"
-                height="680"
-                alt="Muhammad Randy Kurniawan"
-                class="img-cover"
-              />
-            </div>
-            <span class="span title">Muhammad Randy Kurniawan</span>
-          </div>
+    <article class="featured">
+      <div class="body">
+        <span class="badge mono">2nd Runner-up · COMPSPHERE 12</span>
+        <h3>RantaiAsa</h3>
+        <p>A public audit dashboard for social aid (bansos) distribution in West Java, built on Web3 so anyone can check the distribution records. My team built the MVP in the 24-hour final round of the COMPSPHERE 12 International Web3 Hackathon at President University and took second runner-up.</p>
+        <div class="tags"><span>Web3</span><span>Civic tech</span><span>Dashboard</span><span>Hackathon · Oct 2026</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://rantaiasa.xyz" target="_blank" rel="noopener">Open rantaiasa.xyz</a>
         </div>
       </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-      <h2 class="section-title">Working Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass">
-            <h3>Freelance Web Developer & Content Creator</h3>
-            <p class="company">Remote/Bekasi</p>
-            <p class="date">
-              <ion-icon name="calendar-outline"></ion-icon>
-              July 2025 – Present
-            </p>
-            <ul>
-              <li>
-                Developed and maintained responsive websites for 5+ clients
-                using Laravel and MySQL, ensuring 99% uptime and cross-browser
-                compatibility
-              </li>
-              <li>
-                Collaborated with clients to translate business requirements
-                into functional technical specifications and user-friendly
-                interfaces (UI/UX)
-              </li>
-              <li>
-                Produced engaging digital content focusing on Gaming and
-                Education, achieving 40k+ views and 60+ followers growth within
-                3 months
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass">
-            <h3>Extracurricular Coach – Mechatronics</h3>
-            <p class="company">SMPN 1 Purwakarta, Purwakarta</p>
-            <p class="date">
-              <ion-icon name="calendar-outline"></ion-icon>
-              Sept 2025 – Dec 2025
-            </p>
-            <ul>
-              <li>
-                Guided and trained junior high school students in mechatronics
-                fundamentals, including electronics, robotics, and basic
-                programming
-              </li>
-              <li>
-                Designed hands-on projects and practical activities to enhance
-                students' problem-solving and technical skills
-              </li>
-              <li>
-                Mentored students in competitions and school projects, fostering
-                teamwork, creativity, and innovation
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass">
-            <h3>Digital Marketing Intern</h3>
-            <p class="company">CV Apindo Brother Sukses, Bekasi</p>
-            <p class="date">
-              <ion-icon name="calendar-outline"></ion-icon>
-              July 2022 – Oct 2022
-            </p>
-            <ul>
-              <li>
-                Executed digital marketing and dropshipping strategies,
-                utilizing SEO as a social media admin for product promotion
-              </li>
-              <li>
-                Conducted data analysis, product inspection, and researched
-                potential dropshipping products
-              </li>
-              <li>
-                Collaborated with team members to optimize product selection and
-                increase sales through dropshipping
-              </li>
-            </ul>
-          </div>
-        </div>
+      <div class="visual" aria-hidden="true">
+        <span class="mono">block #1 → #2 → #3</span>
+        <div class="chain"><i></i><i></i><i></i><i></i></div>
       </div>
-    </section>
+    </article>
 
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2 class="section-title">Skills & Experience</h2>
-      <div class="skills-grid">
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="code-slash-outline"></ion-icon>
-          </div>
-          <h3>Web Development</h3>
-          <div class="skill-tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">PHP</span>
-            <span class="tag">Laravel</span>
-            <span class="tag">CodeIgniter4</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="hardware-chip-outline"></ion-icon>
-          </div>
-          <h3>Mechatronics & AI</h3>
-          <div class="skill-tags">
-            <span class="tag">Robotics</span>
-            <span class="tag">Electronics</span>
-            <span class="tag">Sensors</span>
-            <span class="tag">AI & Data Analytics</span>
-            <span class="tag">Embedded Systems</span>
-          </div>
-        </div>
-
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="code-outline"></ion-icon>
-          </div>
-          <h3>Programming Languages</h3>
-          <div class="skill-tags">
-            <span class="tag">Java</span>
-            <span class="tag">C</span>
-            <span class="tag">C++</span>
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="brush-outline"></ion-icon>
-          </div>
-          <h3>Design & Creative Tools</h3>
-          <div class="skill-tags">
-            <span class="tag">Adobe Photoshop</span>
-            <span class="tag">Adobe Lightroom</span>
-            <span class="tag">Canva</span>
-            <span class="tag">Figma</span>
-            <span class="tag">PixelLab</span>
-            <span class="tag">CapCut</span>
-            <span class="tag">MS Office Suite</span>
-          </div>
-        </div>
-
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="language-outline"></ion-icon>
-          </div>
-          <h3>Languages</h3>
-          <div class="skill-tags">
-            <span class="tag">Bahasa Indonesia (Native)</span>
-            <span class="tag">English (Limited Working)</span>
-          </div>
-        </div>
-
-        <div class="skill-card glass fade-in">
-          <div class="skill-icon">
-            <ion-icon name="people-outline"></ion-icon>
-          </div>
-          <h3>Organizational Experience</h3>
-          <div class="skill-tags">
-            <span class="tag">Staff PSDO HIMATRONIKA-AI</span>
-            <span class="tag">Ketua Pelaksana Pembekalan</span>
-            <span class="tag">Ketua Divisi Hacker Algorithmia</span>
-            <span class="tag">Staff PSDM ISOLA</span>
-            <span class="tag">Ketua Pelaksana ISOLA SPORT FEST</span>
-            <span class="tag">Staff Mentor MOKAKU</span>
-            <span class="tag">Staff PDD September Hitam</span>
-            <span class="tag">Wakil Ketua Pelaksana METASTRO</span>
-            <span class="tag">Putra Media Sosial UPI</span>
-            <span class="tag">Formatur FORBES UPI</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Design Portfolio Section -->
-    <section id="design-portfolio" style="padding: 3rem 5%">
-      <h2 class="section-title">Design Portfolio</h2>
-      <p
-        style="
-          text-align: center;
-          color: var(--text-secondary);
-          margin-bottom: 2rem;
-          font-size: 1.1rem;
-        "
-      >
-        Explore my creative design works including branding, UI/UX, and graphic
-        design projects
-      </p>
-      <div class="projects-grid">
-        <!-- Design 1 -->
-        <div class="project-card glass fade-in">
-          <img
-            src="./assets/images/design1.png"
-            alt="Design 1"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 200px;
-              object-fit: cover;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-              cursor: pointer;
-            "
-          />
-          <h3>Brand Identity & Logo Design</h3>
-          <p>
-            Creating unique visual identities for various clients and
-            organizations
-          </p>
-        </div>
-
-        <!-- Design 2 -->
-        <div class="project-card glass fade-in">
-          <img
-            src="./assets/images/design2.png"
-            alt="Design 2"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 200px;
-              object-fit: cover;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-              cursor: pointer;
-            "
-          />
-          <h3>UI/UX Design</h3>
-          <p>
-            Designing user-friendly interfaces for web and mobile applications
-          </p>
-        </div>
-
-        <!-- Design 3 -->
-        <div class="project-card glass fade-in">
-          <img
-            src="./assets/images/design3.png"
-            alt="Design 3"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 200px;
-              object-fit: cover;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-              cursor: pointer;
-            "
-          />
-          <h3>Social Media Graphics</h3>
-          <p>Eye-catching designs for social media campaigns and content</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Photography Portfolio Section -->
-    <section
-      id="photography-portfolio"
-      style="padding: 3rem 5%; background: rgba(0, 0, 0, 0.1)"
-    >
-      <h2 class="section-title">Photography Portfolio</h2>
-      <div class="projects-grid">
-        <!-- Photo 1 -->
-        <div
-          class="project-card glass fade-in"
-          style="padding: 0; overflow: hidden"
-        >
-          <img
-            src="./assets/images/photography1.jpg"
-            alt="Photography 1"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              border-radius: 20px;
-              cursor: pointer;
-            "
-          />
-        </div>
-
-        <!-- Photo 2 -->
-        <div
-          class="project-card glass fade-in"
-          style="padding: 0; overflow: hidden"
-        >
-          <img
-            src="./assets/images/photography2.jpg"
-            alt="Photography 2"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              border-radius: 20px;
-              cursor: pointer;
-            "
-          />
-        </div>
-
-        <!-- Photo 3 -->
-        <div
-          class="project-card glass fade-in"
-          style="padding: 0; overflow: hidden"
-        >
-          <img
-            src="./assets/images/photography3.jpg"
-            alt="Photography 3"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              border-radius: 20px;
-              cursor: pointer;
-            "
-          />
-        </div>
-
-        <!-- Photo 4 -->
-        <div
-          class="project-card glass fade-in"
-          style="padding: 0; overflow: hidden"
-        >
-          <img
-            src="./assets/images/photography4.jpg"
-            alt="Photography 4"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              border-radius: 20px;
-              cursor: pointer;
-            "
-          />
-        </div>
-
-        <!-- Photo 5 -->
-        <div
-          class="project-card glass fade-in"
-          style="padding: 0; overflow: hidden"
-        >
-          <img
-            src="./assets/images/photography5.jpg"
-            alt="Photography 5"
-            class="fullscreen-trigger"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              border-radius: 20px;
-              cursor: pointer;
-            "
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- Videography Portfolio Section -->
-    <section id="videography-portfolio" style="padding: 3rem 5%">
-      <h2 class="section-title">Videography Portfolio</h2>
-      <div class="projects-grid">
-        <!-- Video 1 -->
-        <div class="project-card glass fade-in">
-          <div
-            style="
-              position: relative;
-              overflow: hidden;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-            "
-          >
-            <img
-              src="./assets/images/thumbnailvideography1.jpg"
-              alt="H-7 September Hitam"
-              style="
-                width: 100%;
-                height: 200px;
-                object-fit: cover;
-                border-radius: 15px;
-              "
-            />
-          </div>
-          <h3>H-7 September Hitam</h3>
-          <p>
-            Documentary film about human rights violations and the fight for
-            justice
-          </p>
-        </div>
-
-        <!-- Video 2 -->
-        <div class="project-card glass fade-in">
-          <div
-            style="
-              position: relative;
-              overflow: hidden;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-            "
-          >
-            <img
-              src="./assets/images/thumbnailvideography2.jpeg"
-              alt="Personal Branding"
-              style="
-                width: 100%;
-                height: 200px;
-                object-fit: cover;
-                border-radius: 15px;
-              "
-            />
-          </div>
-          <h3>Personal Branding</h3>
-          <p>
-            Personal branding video for Putra UPI Purwakarta 2025 competition
-          </p>
-        </div>
-
-        <!-- Video 3 -->
-        <div class="project-card glass fade-in">
-          <div
-            style="
-              position: relative;
-              overflow: hidden;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-            "
-          >
-            <img
-              src="https://i.ytimg.com/vi/x-JSL6jqlRI/maxresdefault.jpg"
-              alt="Cerita Baru"
-              style="
-                width: 100%;
-                height: 200px;
-                object-fit: cover;
-                border-radius: 15px;
-              "
-            />
-          </div>
-          <h3>Cerita Baru</h3>
-          <p>🏆 Juara 3 Videografi - Lomba Sinematografi antar kelas</p>
-        </div>
-
-        <!-- Video 4 -->
-        <div class="project-card glass fade-in">
-          <div
-            style="
-              position: relative;
-              overflow: hidden;
-              border-radius: 15px;
-              margin-bottom: 1rem;
-            "
-          >
-            <img
-              src="https://i.ytimg.com/vi/IXCQB5OAgLk/maxresdefault.jpg"
-              alt="Cerita Akhir"
-              style="
-                width: 100%;
-                height: 200px;
-                object-fit: cover;
-                border-radius: 15px;
-              "
-            />
-          </div>
-          <h3>Cerita Akhir</h3>
-          <p>
-            Projek Video Kelas Short Movie - Karya sinematik dengan narasi yang
-            mendalam
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" style="background: rgba(0, 0, 0, 0.1)">
-      <h2 class="section-title">Featured Projects</h2>
-      <div class="projects-grid">
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2025]</p>
-          <h3>Sistem Monitoring Kualitas Air Kolam</h3>
-          <p>
-            Learning project for Sensor and Embedded Systems & AI and Data
-            Analytics courses
-          </p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2025]</p>
-          <h3>Petualangan Hijau - Game Simulasi</h3>
-          <p>
-            Interactive game simulation promoting environmentally friendly
-            behavior through engaging experiences
-          </p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2025]</p>
-          <h3>SIGEMA - Simulasi Gendong & Tidur Aman</h3>
-          <p>
-            Real-time feedback LED and audio simulation doll innovation for
-            nurse education
-          </p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2025]</p>
-          <h3>Perpustakaan Digital Offline</h3>
-          <p>
-            Offline digital library solution for quality information access and
-            literacy strengthening in limited internet areas - Desa Wiyata Tech
-            Purwakarta
-          </p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2024-2025]</p>
-          <h3>kenyangGizi</h3>
-          <p>Smart CLI Nutrition Assistant for Busy Urban Lifestyles</p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2024-2025]</p>
-          <h3>Bridge Safety Prototype</h3>
-          <p>Real-Time Earthquake Detection with Sensor Alarms</p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2023-2024]</p>
-          <h3>Spiel Organizer</h3>
-          <p>
-            Strategic Esports Initiatives to Amplify Spiel Store's Brand Equity
-          </p>
-        </div>
-
-        <div class="project-card glass fade-in">
-          <p class="project-year">[2023-2024]</p>
-          <h3>Spiel Store</h3>
-          <p>
-            Digital Marketplace for Premium Accounts & Secure Midman Services
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership Section -->
-    <section id="leadership">
-      <h2 class="section-title">Leadership Activities</h2>
-      <div class="leadership-grid">
-        <div class="leadership-card glass fade-in">
-          <div class="leadership-header">
-            <div class="leadership-title">
-              <h3>ISOLA SPORT FEST 2025</h3>
-              <p class="leadership-role">Chief Executive</p>
-            </div>
-            <p class="leadership-date">July 2025</p>
-          </div>
-          <ul>
-            <li>
-              Led Purwakarta's one of the largest annual high school sports
-              competition (500+ participants)
-            </li>
-            <li>
-              Managed 120+ committee members across 11 divisions (event,
-              logistics, sponsorship, PR, etc)
-            </li>
-            <li>Secured partnerships with 10+ local sponsors</li>
-          </ul>
-        </div>
-
-        <div class="leadership-card glass fade-in">
-          <div class="leadership-header">
-            <div class="leadership-title">
-              <h3>Algorithmia Fest 2.0</h3>
-              <p class="leadership-role">Head of Hacker Division</p>
-            </div>
-            <p class="leadership-date">March 2025</p>
-          </div>
-          <ul>
-            <li>
-              Managed registration for 100+ participants and school delegations
-            </li>
-            <li>
-              Designed/distributed invitation cards to 10+ high schools in
-              Purwakarta
-            </li>
-            <li>
-              Directed technical briefings for tryout events (SNBT TryOut)
-            </li>
-          </ul>
-        </div>
-
-        <div class="leadership-card glass fade-in">
-          <div class="leadership-header">
-            <div class="leadership-title">
-              <h3>HIMATRONIKA-AI Leaders' Preparation 2025</h3>
-              <p class="leadership-role">Chief Executive</p>
-            </div>
-            <p class="leadership-date">January 2025</p>
-          </div>
-          <ul>
-            <li>
-              Orchestrated leadership training for 190+ new organizational
-              officers
-            </li>
-            <li>
-              Streamlined inter-division coordination (schedules, deliverables)
-            </li>
-            <li>Evaluated post-event reports for future improvement</li>
-          </ul>
-        </div>
-
-        <div class="leadership-card glass fade-in">
-          <div class="leadership-header">
-            <div class="leadership-title">
-              <h3>OURTHINKS Software Engineering Student Project Group</h3>
-              <p class="leadership-role">Team Leader</p>
-            </div>
-            <p class="leadership-date">Aug 2023 – Jun 2024</p>
-          </div>
-          <ul>
-            <li>
-              Led a 5 member team in dual-track projects (digital product
-              development and event management)
-            </li>
-            <li>
-              Optimized workflows by bridging technical and creative teams,
-              resolving 15+ bottlenecks through structured task delegation and
-              Agile methods
-            </li>
-            <li>
-              Analyzed post-project metrics (e.g., user engagement, event
-              attendance) to drive iterative improvements
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section id="certifications">
-      <h2 class="section-title">Certifications</h2>
-      <div class="cert-grid">
-        <div class="cert-card glass fade-in">
-          <div class="cert-icon">
-            <ion-icon name="ribbon-outline"></ion-icon>
-          </div>
-          <div class="cert-info">
-            <h4>SQL and Relational Databases 101</h4>
-            <p class="cert-issuer">IBM Developer Skills Network</p>
-            <p class="cert-date">December 2025</p>
-          </div>
-        </div>
-
-        <div class="cert-card glass fade-in">
-          <div class="cert-icon">
-            <ion-icon name="ribbon-outline"></ion-icon>
-          </div>
-          <div class="cert-info">
-            <h4>School Website Application</h4>
-            <p class="cert-issuer">PT. FEDERAL NITTAN INDUSTRIES</p>
-            <p class="cert-date">May 2024</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <div class="social-links">
-        <a
-          href="https://github.com/randkurn"
-          class="social-link"
-          target="_blank"
-        >
-          <ion-icon name="logo-github"></ion-icon>
-        </a>
-        <a
-          href="https://linkedin.com/in/randkurn"
-          class="social-link"
-          target="_blank"
-        >
-          <ion-icon name="logo-linkedin"></ion-icon>
-        </a>
-        <a href="mailto:randy@upi.edu" class="social-link">
-          <ion-icon name="mail-outline"></ion-icon>
-        </a>
-        <a
-          href="https://instagram.com/randkurn"
-          class="social-link"
-          target="_blank"
-        >
-          <ion-icon name="logo-instagram"></ion-icon>
-        </a>
-      </div>
-      <p>&copy; 2026 Muhammad Randy Kurniawan. All rights reserved.</p>
-    </footer>
-
-    <!-- Fullscreen Modal -->
-    <div id="imageModal" class="modal">
-      <span class="close-modal">&times;</span>
-      <img class="modal-content" id="modalImg" />
+    <div class="filters" style="margin-top:40px" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="hw">Hardware &amp; AI</button>
+      <button data-f="sw">Software &amp; Web</button>
+      <button data-f="social">Community</button>
     </div>
 
-    <!-- Ionicons -->
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-    ></script>
+    <div class="grid" id="projects">
+      <article class="proj" data-c="social">
+        <div class="top mono"><span>Community program</span><span>2026</span></div>
+        <h3>KARISMA</h3>
+        <p>Empowerment program for poultry farmers in Desa Karoya. We ran alternative-feed production, circular farming lessons, and basic business management sessions.</p>
+        <div class="tags"><span>Circular economy</span><span>Field work</span></div>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span>Embedded · Data</span><span>2025</span></div>
+        <h3>Pond Water Quality Monitor</h3>
+        <p>Sensor node that reads pond water conditions and sends the data to an analytics pipeline. Built for the Sensors &amp; Embedded Systems and AI &amp; Data Analytics courses.</p>
+        <div class="tags"><span>Sensors</span><span>Microcontroller</span><span>Data analytics</span></div>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span>Medical training</span><span>2025</span></div>
+        <h3>SIGEMA</h3>
+        <p>Training doll for nursing students. LEDs and audio cues react in real time to how a trainee holds an infant and lays it down to sleep.</p>
+        <div class="tags"><span>Real-time feedback</span><span>LED</span><span>Audio</span></div>
+      </article>
+      <article class="proj" data-c="social">
+        <div class="top mono"><span>Digital literacy</span><span>2025</span></div>
+        <h3>Offline Digital Library</h3>
+        <p>Local library server for Desa Wiyata Tech, Purwakarta. Students can read digital books without an internet connection.</p>
+        <div class="tags"><span>Local network</span><span>Rural access</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span>Game</span><span>2025</span></div>
+        <h3>Petualangan Hijau</h3>
+        <p>Simulation game that nudges players toward eco-friendly habits through interactive scenarios.</p>
+        <div class="tags"><span>Game design</span><span>Education</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span>CLI app</span><span>2024–2025</span></div>
+        <h3>kenyangGizi</h3>
+        <p>Command-line nutrition assistant for people with a busy city schedule.</p>
+        <div class="tags"><span>CLI</span><span>Health</span></div>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span>Prototype</span><span>2024–2025</span></div>
+        <h3>Bridge Safety Prototype</h3>
+        <p>Vibration sensors on a bridge model detect earthquake movement and trigger an alarm as it happens.</p>
+        <div class="tags"><span>Sensors</span><span>Alarm system</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span>Marketplace</span><span>2023–2024</span></div>
+        <h3>Spiel Store</h3>
+        <p>Online store for premium game accounts with a middleman service that holds payment until both sides confirm the trade.</p>
+        <div class="tags"><span>E-commerce</span><span>Escrow</span></div>
+      </article>
+      <article class="proj" data-c="social">
+        <div class="top mono"><span>Esports</span><span>2023–2024</span></div>
+        <h3>Spiel Organizer</h3>
+        <p>Esports tournaments run to grow the Spiel Store brand. I designed the logo, posters, and social feed.</p>
+        <div class="tags"><span>Event</span><span>Branding</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- Custom JavaScript -->
-    <script>
-      // Header scroll effect
-      const header = document.getElementById("header");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 100) {
-          header.classList.add("scrolled");
-        } else {
-          header.classList.remove("scrolled");
-        }
-      });
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2><span class="mono">Work &amp; teaching</span></div>
+    <div class="timeline">
+      <div class="job">
+        <div class="when mono">Jul 2025 – Present</div>
+        <div>
+          <h3>Freelance Web Developer &amp; Content Creator</h3>
+          <div class="org">Self-employed · Hybrid</div>
+          <ul>
+            <li>Built and maintained responsive websites for 5+ clients with Laravel and MySQL.</li>
+            <li>Turned client requirements into technical specs and UI flows.</li>
+            <li>Grew a gaming and education channel to 40k+ views and 60+ new followers in three months.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">Jan 2026 – Apr 2026</div>
+        <div>
+          <h3>Marketing Creative &amp; Outlet Crew</h3>
+          <div class="org">Lazy Potato Gaming House · Bekasi</div>
+          <ul>
+            <li>Planned and shot TikTok and Reels content that positioned the outlet as a place to date, hang out, and play.</li>
+            <li>Ran the outlet's social accounts and designed promo materials.</li>
+            <li>Served food and drinks, handled orders and payments, and kept the station clean.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">Sep 2025 – Dec 2025</div>
+        <div>
+          <h3>Mechatronics Extracurricular Coach</h3>
+          <div class="org">SMPN 1 Purwakarta</div>
+          <ul>
+            <li>Taught junior high students electronics, robotics, and basic programming.</li>
+            <li>Designed hands-on projects and mentored teams for competitions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">Jul 2022 – Oct 2022</div>
+        <div>
+          <h3>Digital Marketing Intern</h3>
+          <div class="org">CV Apindo Brother Sukses · Bekasi</div>
+          <ul>
+            <li>Ran SEO and social media for a dropshipping catalogue.</li>
+            <li>Researched and inspected products, then shortlisted the ones worth selling.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono">Aug 2024 – Present</div>
+        <div>
+          <h3>B.Eng. Mechatronics &amp; Artificial Intelligence</h3>
+          <div class="org">Universitas Pendidikan Indonesia, Kampus Purwakarta · GPA 3.85 / 4.00</div>
+          <ul><li>Previously: Software Engineering, SMKN 5 Kota Bekasi (2021–2024), average score 87 / 100.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      // Fade-in animation on scroll
-      const fadeElements = document.querySelectorAll(".fade-in");
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -100px 0px",
-      };
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head"><h2>Leadership &amp; programs</h2><span class="mono">2026 roles</span></div>
+    <div class="roles">
+      <div class="role"><div class="ic">G</div><div><h3>Google Student Ambassador</h3><p>2026 Batch 2, representing Universitas Pendidikan Indonesia, Kampus Purwakarta.</p></div></div>
+      <div class="role"><div class="ic">U</div><div><h3>UNITY Student Warchief</h3><p>UniPin Community. I represent UPI Kampus Purwakarta in UniPin's campus esports network.</p></div></div>
+      <div class="role"><div class="ic">K</div><div><h3>Head of Communication &amp; Information</h3><p>HIMATRONIKA-AI 2026. I lead the department that runs the association's website articles, Instagram, and publications.</p></div></div>
+      <div class="role"><div class="ic">E</div><div><h3>Esports Division Lead</h3><p>Ketua Cabang Olahraga Esport, UPI Purwakarta 2026. I lead the campus esports division.</p></div></div>
+    </div>
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      }, observerOptions);
+    <div class="events">
+      <div class="event"><span class="mono">Mar 2025 · Head of Hacker Division</span><h4>Algorithmia Fest 2.0</h4><p>Handled registration for 100+ participants and invited 10+ high schools in Purwakarta.</p></div>
+      <div class="event"><span class="mono">Jan 2025 · Chief Executive</span><h4>HIMATRONIKA-AI Leaders' Prep</h4><p>Ran leadership training for 190+ incoming officers.</p></div>
+      <div class="event"><span class="mono">2023–2024 · Team Leader</span><h4>OURTHINKS</h4><p>Led a 5-person student team across product and event projects using Agile sprints.</p></div>
+      <div class="event"><span class="mono">Jul 2025 · Committee</span><h4>ISOLA Sport Fest 2025</h4><p>High school sports competition in Purwakarta.</p></div>
+    </div>
+  </div>
+</section>
 
-      fadeElements.forEach((element) => {
-        observer.observe(element);
-      });
+<section id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Design &amp; media</h2>
+      <a class="mono" href="assets/Randy_Design_Portfolio.pdf" target="_blank" rel="noopener">Full design portfolio (PDF) ↗</a>
+    </div>
+    <div class="filters" id="gfilters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="poster">Posters</button>
+      <button data-f="story">Stories</button>
+      <button data-f="logo">Logos</button>
+      <button data-f="photo">Photo &amp; video</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-spiel-champion.jpg" alt="Spiel The Champion tournament poster"><figcaption>Spiel The Champion S3 · poster</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-organizer.jpg" alt="Spiel Organizer logo"><figcaption>Spiel Organizer · logo</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-pilpres-mkb.jpg" alt="PILPRES MKB 2026 poster"><figcaption>PILPRES MKB 2026 · poster</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/video-cerita-akhir.jpg" alt="Still from the short film Cerita Akhir"><figcaption>Cerita Akhir · short film</figcaption></figure>
+      <figure data-c="story"><img loading="lazy" src="assets/work/story-himatronika-sosialisasi.jpg" alt="HIMATRONIKA-AI 2026 outreach story"><figcaption>HIMATRONIKA-AI 2026 · story</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-tournament.jpg" alt="Spiel The Champion tournament logo"><figcaption>Spiel Tournament · logo</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-lomba-nasional.jpg" alt="National online competition poster"><figcaption>National online competition · poster</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/design-photo-futsal.jpg" alt="Futsal match photo edit"><figcaption>Futsal match · photo edit</figcaption></figure>
+      <figure data-c="story"><img loading="lazy" src="assets/work/story-isf-matchday.jpg" alt="ISF 2025 match day story"><figcaption>ISF 2025 match day · story</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-utiwi.jpg" alt="utiwi logo"><figcaption>utiwi · logo</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-filming.jpg" alt="Behind the scenes filming"><figcaption>Behind the scenes · photography</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-spiel-tournament.jpg" alt="Spiel tournament registration poster"><figcaption>Spiel tournament · poster</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-store.jpg" alt="Spiel Store logo"><figcaption>Spiel Store · logo</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-rose.jpg" alt="White rose photograph"><figcaption>Photography</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-a.jpg" alt="Aperture-style logo mark"><figcaption>Logo mark</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/video-still.jpg" alt="Short film still"><figcaption>Short film · still</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-camera.jpg" alt="Camera on set"><figcaption>Photography</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-      // Smooth scrolling for navigation links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        });
-      });
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills &amp; certifications</h2><span class="mono">Toolbox</span></div>
+    <div class="skills">
+      <div class="skill"><h3>Mechatronics &amp; AI</h3><div class="tags"><span>Embedded systems</span><span>Sensors</span><span>Robotics</span><span>Electronics</span><span>Data analytics</span></div></div>
+      <div class="skill"><h3>Programming</h3><div class="tags"><span>Python</span><span>C / C++</span><span>Java</span><span>JavaScript</span><span>SQL</span></div></div>
+      <div class="skill"><h3>Web</h3><div class="tags"><span>Laravel</span><span>CodeIgniter 4</span><span>PHP</span><span>HTML / CSS</span><span>MySQL</span></div></div>
+      <div class="skill"><h3>Design &amp; media</h3><div class="tags"><span>Figma</span><span>Photoshop</span><span>Lightroom</span><span>Canva</span><span>CapCut</span></div></div>
+    </div>
+    <div class="certs">
+      <div class="cert"><div><b>SQL and Relational Databases 101</b><span>IBM Developer Skills Network</span></div><span class="mono">Dec 2025</span></div>
+      <div class="cert"><div><b>School Website Application</b><span>PT Federal Nittan Industries</span></div><span class="mono">May 2024</span></div>
+      <div class="cert"><div><b>Languages</b><span>Indonesian (native), English (working)</span></div><span class="mono"></span></div>
+    </div>
+  </div>
+</section>
 
-      // Fullscreen Image Logic
-      const modal = document.getElementById("imageModal");
-      const modalImg = document.getElementById("modalImg");
-      const closeBtn = document.querySelector(".close-modal");
+<section id="contact" style="border-top:none">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="mono kicker" style="color:var(--accent)">Open to internships</span>
+        <h2>Looking for a team that ships hardware or web products.</h2>
+        <p>Based in Bekasi and Purwakarta, West Java. Email gets the fastest reply.</p>
+      </div>
+      <ul>
+        <li><a href="mailto:randy@upi.edu"><span>Email</span><span>randy@upi.edu ↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/randkurn ↗</span></a></li>
+        <li><a href="https://github.com/randkurn" target="_blank" rel="noopener"><span>GitHub</span><span>randkurn ↗</span></a></li>
+        <li><a href="https://wa.me/6281398544575" target="_blank" rel="noopener"><span>WhatsApp</span><span>+62 813 9854 4575 ↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
 
-      document.querySelectorAll(".fullscreen-trigger").forEach((img) => {
-        img.onclick = function () {
-          modal.style.display = "flex";
-          modalImg.src = this.src;
-          document.body.style.overflow = "hidden"; // Prevent scrolling
-        };
-      });
+<footer><div class="wrap mono"><span>© <span id="yr">2026</span> Muhammad Randy Kurniawan</span><span>randkurn.xyz</span></div></footer>
 
-      closeBtn.onclick = function () {
-        modal.style.display = "none";
-        document.body.style.overflow = "auto";
-      };
+<div class="lightbox" id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
 
-      window.onclick = function (event) {
-        if (event.target == modal) {
-          modal.style.display = "none";
-          document.body.style.overflow = "auto";
-        }
-      };
-
-      // Portfolio Carousel with Navigation
-      function initCarousel(sectionId) {
-        const section = document.querySelector(sectionId);
-        if (!section) return;
-
-        const grid = section.querySelector(".projects-grid");
-        if (!grid) return;
-
-        const cards = Array.from(grid.querySelectorAll(".project-card"));
-        if (cards.length === 0) return;
-
-        // Create container wrapper if not already there
-        let container = section.querySelector(".portfolio-carousel-container");
-        if (!container) {
-          container = document.createElement("div");
-          container.className = "portfolio-carousel-container";
-          grid.parentNode.insertBefore(container, grid);
-          container.appendChild(grid);
-        }
-
-        // Update classes
-        grid.classList.remove("projects-grid");
-        grid.classList.add("portfolio-carousel");
-
-        cards.forEach((card) => {
-          card.classList.add("carousel-item");
-        });
-
-        // Add navigation arrows
-        const prevBtn = document.createElement("button");
-        prevBtn.className = "carousel-nav prev";
-        prevBtn.innerHTML = '<ion-icon name="chevron-back-outline"></ion-icon>';
-
-        const nextBtn = document.createElement("button");
-        nextBtn.className = "carousel-nav next";
-        nextBtn.innerHTML =
-          '<ion-icon name="chevron-forward-outline"></ion-icon>';
-
-        container.appendChild(prevBtn);
-        container.appendChild(nextBtn);
-
-        // Add dots
-        const dotsContainer = document.createElement("div");
-        dotsContainer.className = "carousel-dots";
-
-        for (let i = 0; i < cards.length; i++) {
-          const dot = document.createElement("button");
-          dot.className = "carousel-dot";
-          if (i === 0) dot.classList.add("active");
-          dot.onclick = () => scrollToSlide(i);
-          dotsContainer.appendChild(dot);
-        }
-
-        container.parentNode.insertBefore(dotsContainer, container.nextSibling);
-
-        let currentSlide = 0;
-
-        function scrollToSlide(index) {
-          if (index < 0) index = cards.length - 1;
-          if (index >= cards.length) index = 0;
-
-          currentSlide = index;
-          const cardWidth = cards[0].offsetWidth;
-          const gap = parseInt(window.getComputedStyle(grid).gap) || 32;
-          const slideWidth = cardWidth + gap;
-
-          grid.scrollTo({
-            left: slideWidth * index,
-            behavior: "smooth",
-          });
-          updateDots();
-        }
-
-        function updateDots() {
-          const dots = dotsContainer.querySelectorAll(".carousel-dot");
-          dots.forEach((dot, index) => {
-            dot.classList.toggle("active", index === currentSlide);
-          });
-        }
-
-        prevBtn.onclick = () => scrollToSlide(currentSlide - 1);
-        nextBtn.onclick = () => scrollToSlide(currentSlide + 1);
-
-        // Update current slide on scroll
-        grid.addEventListener("scroll", () => {
-          const scrollLeft = grid.scrollLeft;
-          const cardWidth = cards[0].offsetWidth;
-          const gap = parseInt(window.getComputedStyle(grid).gap) || 32;
-          const slideWidth = cardWidth + gap;
-
-          const newSlide = Math.round(scrollLeft / slideWidth);
-          if (
-            newSlide !== currentSlide &&
-            newSlide >= 0 &&
-            newSlide < cards.length
-          ) {
-            currentSlide = newSlide;
-            updateDots();
-          }
-        });
-      }
-
-      // Initialize carousels
-      initCarousel("#design-portfolio");
-      initCarousel("#photography-portfolio");
-      initCarousel("#videography-portfolio");
-    </script>
-    <script>
-      // Failsafe: Ensure preloader disappears even if external script fails
-      window.addEventListener("load", function () {
-        const preloader = document.querySelector("[data-preloader]");
-        if (preloader && !preloader.classList.contains("loaded")) {
-          preloader.classList.add("loaded");
-          document.body.classList.add("loaded");
-        }
-      });
-      // Safety timeout after 5 seconds
-      setTimeout(() => {
-        const preloader = document.querySelector("[data-preloader]");
-        if (preloader && !preloader.classList.contains("loaded")) {
-          preloader.classList.add("loaded");
-          document.body.classList.add("loaded");
-        }
-      }, 5000);
-    </script>
-  </body>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+function filter(bar,items){
+  bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    items.forEach(it=>it.classList.toggle('hide',b.dataset.f!=='all'&&it.dataset.c!==b.dataset.f));
+  }));
+}
+filter(document.querySelector('#work .filters'),document.querySelectorAll('#projects .proj'));
+filter(document.getElementById('gfilters'),document.querySelectorAll('#gallery figure'));
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('#gallery figure').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
 </html>
