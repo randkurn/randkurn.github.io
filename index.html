@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Randy Kurniawan · Mechatronics & AI</title>
+<meta name="description" content="Mechatronics and AI engineering student at Universitas Pendidikan Indonesia. Sensor systems, web apps, and design. Second runner-up, COMPSPHERE 12 International Web3 Hackathon.">
+<meta property="og:title" content="Muhammad Randy Kurniawan · Mechatronics & AI">
+<meta property="og:description" content="IoT prototypes, ML models, and web apps. Project lead of RantaiAsa. Open to internships.">
+<meta property="og:url" content="https://randkurn.xyz">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://randkurn.xyz">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315151a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ff5a1f' text-anchor='middle'%3Erk%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Randy Kurniawan","url":"https://randkurn.xyz","email":"mailto:randy@upi.edu","jobTitle":"Mechatronics & AI Engineering Student","affiliation":{"@type":"CollegeOrUniversity","name":"Universitas Pendidikan Indonesia"},"sameAs":["https://www.linkedin.com/in/randkurn","https://github.com/randkurn"]}
+</script>
+<style>
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#15151a; --ink-2:#4a4a55; --ink-3:#8a8a95;
+  --line:#e3e1da; --accent:#ff5a1f; --accent-ink:#c2410c; --dark:#15151a;
+  --radius:14px; --max:1120px;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--f-head);line-height:1.1;letter-spacing:-.02em}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--f-mono);font-weight:500;text-decoration:none;font-size:15px}
+.logo b{color:var(--accent)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-size:14px;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{padding-top:88px;padding-bottom:64px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin:24px 0 20px;max-width:900px}
+.hero h1 span{color:var(--ink-3)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:640px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+.facts div{background:var(--card);padding:20px}
+.facts strong{display:block;font-family:var(--f-head);font-size:26px;letter-spacing:-.02em}
+.facts span{color:var(--ink-2);font-size:14px}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-head .mono{color:var(--ink-3)}
+.kicker{color:var(--accent-ink);display:block;margin-bottom:10px}
+
+/* featured */
+.featured{display:grid;grid-template-columns:1.2fr 1fr;background:var(--dark);color:#f1f1f3;border-radius:20px;overflow:hidden}
+.featured .body{padding:40px}
+.featured .badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 10px;border-radius:6px}
+.featured h3{font-size:clamp(30px,3.4vw,42px);margin:18px 0 14px}
+.featured p{color:#b9b9c3;max-width:520px}
+.featured .tags{margin-top:20px}
+.featured .tags span{border-color:#3a3a44;color:#c9c9d1}
+.featured .links{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.featured .btn{border-color:#f1f1f3;color:#f1f1f3}
+.featured .btn.primary{background:var(--accent);border-color:var(--accent)}
+.featured .visual{position:relative;background:radial-gradient(120% 90% at 80% 10%,#ff5a1f 0%,#7c3aed 45%,#15151a 80%);min-height:320px;display:flex;align-items:flex-end;padding:32px}
+.chain{display:flex;gap:10px;align-items:center}
+.chain i{display:block;width:54px;height:54px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);position:relative}
+.chain i+i::before{content:"";position:absolute;left:-12px;top:50%;width:10px;height:1.5px;background:rgba(255,255,255,.7)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--f-mono);font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink-2)}
+
+/* project grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:500 13px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--ink);transform:translateY(-2px)}
+.proj .top{display:flex;justify-content:space-between;color:var(--ink-3)}
+.proj h3{font-size:19px;letter-spacing:-.01em}
+.proj p{color:var(--ink-2);font-size:14.5px;flex:1}
+.proj.hide{display:none}
+
+/* experience */
+.timeline{display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job:first-child{padding-top:0}
+.job .when{color:var(--ink-3)}
+.job h3{font-size:20px}
+.job .org{color:var(--ink-2);margin:2px 0 10px}
+.job ul{padding-left:18px;color:var(--ink-2);font-size:15px}
+.job li+li{margin-top:4px}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.role .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-mono);font-weight:500;color:var(--accent-ink)}
+.role h3{font-size:17px;letter-spacing:-.01em}
+.role p{color:var(--ink-2);font-size:14.5px;margin-top:4px}
+.events{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.event{border-top:2px solid var(--ink);padding-top:14px}
+.event .mono{color:var(--ink-3)}
+.event h4{font-family:var(--f-head);font-size:17px;margin:6px 0}
+.event p{font-size:14px;color:var(--ink-2)}
+
+/* design gallery */
+.gallery{columns:4 220px;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;background:#111;cursor:zoom-in;position:relative}
+.gallery img{width:100%;height:auto;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
+.gallery figure:hover figcaption{opacity:1}
+.gallery figure.hide{display:none}
+.lightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:92vw;border-radius:8px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h3{font-size:15px;margin-bottom:12px}
+.certs{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert a{color:var(--accent-ink);text-decoration:none}
+.cert{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cert b{font-weight:600;font-size:15px}
+.cert span{color:var(--ink-2);font-size:14px;display:block}
+.cert .mono{color:var(--ink-3);white-space:nowrap}
+
+/* contact */
+.contact{background:var(--dark);color:#f1f1f3;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{color:#b9b9c3;margin-top:14px;max-width:480px}
+.contact ul{list-style:none;display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2e2e36;text-decoration:none}
+.contact a:hover{color:var(--accent)}
+footer{padding:40px 0;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul li a{display:block;padding:14px 24px}
+  .menu-btn{display:block}
+  .nav .cta{display:none}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .featured,.contact{grid-template-columns:1fr}
+  .featured .visual{min-height:200px}
+  .grid,.skills{grid-template-columns:repeat(2,1fr)}
+  .roles{grid-template-columns:1fr}
+  .events{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .contact{padding:36px}
+}
+@media (max-width:560px){
+  .grid,.skills,.events{grid-template-columns:1fr}
+  .featured .body{padding:28px}
+  .hero{padding-top:56px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{font:500 12px var(--f-mono);padding:7px 11px;border:none;background:none;color:var(--ink-3);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+.hero h1 .me{color:var(--ink)}
+.featured p.myrole{margin-top:12px;color:#e6e6ea}
+.featured .visual{flex-direction:column;align-items:flex-start;justify-content:space-between}
+.metrics{display:grid;gap:18px;color:#fff}
+.metrics b{display:block;font-family:var(--f-head);font-size:34px;letter-spacing:-.02em}
+.metrics span{color:rgba(255,255,255,.75)}
+.plink{color:var(--accent-ink);text-decoration:none;margin-top:2px}
+.plink:hover{text-decoration:underline}
+@media (max-width:900px){.featured .visual{min-height:auto;gap:24px}.metrics{grid-template-columns:repeat(3,1fr)}.metrics b{font-size:26px}}
+
+.i{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-3px}
+.btn.icon-only{padding:12px}
+.role .ic .i{width:22px;height:22px}
+.cl{display:inline-flex;align-items:center;gap:10px}
+.ilink{display:inline-flex;align-items:center;gap:6px}
+.ilink .i{width:16px;height:16px}
+.plink{display:inline-flex;align-items:center;gap:6px}
+.plink .i{width:15px;height:15px}
+.hero h1.me{font-size:clamp(40px,6.4vw,76px);margin:24px 0 8px;color:var(--ink)}
+.typeline{font-family:var(--f-head);font-weight:600;letter-spacing:-.02em;font-size:clamp(26px,3.8vw,44px);line-height:1.15;color:var(--ink-3);min-height:1.3em;margin-bottom:20px}
+@media (max-width:900px){.typeline{min-height:2.4em}}
+.typed{color:var(--accent-ink)}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--accent);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 4.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></g></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></g></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></g></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">randkurn<b>.</b>xyz</a>
+    <ul id="menu">
+      <li><a href="#work" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+      <li><a href="#leadership" data-i18n="nav_lead">Leadership</a></li>
+      <li><a href="#design" data-i18n="nav_design">Design</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button><button data-lang="id">ID</button>
+      </div>
+      <a class="cta" href="#contact" data-i18n="nav_contact">Contact</a>
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <span class="status mono"><i class="dot"></i><span data-i18n="status">Open to internships</span></span>
+  <h1 class="me">Muhammad Randy Kurniawan</h1>
+  <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">sensor prototypes</span><span class="caret" aria-hidden="true"></span></p>
+  <p class="lead" data-i18n="hero_lead">I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, Kampus Purwakarta. I connect sensors, machine learning, and web dashboards into systems people can use, and I design the campaigns that promote them.</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/CV_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="btn_cv">Download CV</span></a>
+    <a class="btn ghost" href="https://github.com/randkurn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+    <a class="btn ghost icon-only" href="mailto:randy@upi.edu" aria-label="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a>
+  </div>
+
+  <div class="facts">
+    <div><strong data-i18n="f1a">2nd Runner-up</strong><span data-i18n="f1b">COMPSPHERE 12 Web3 Hackathon, as project lead</span></div>
+    <div><strong>3.81 / 4.00</strong><span data-i18n="f2b">GPA, Mechatronics &amp; AI, UPI</span></div>
+    <div><strong>Google</strong><span data-i18n="f3b">Student Ambassador, 2026 Batch 2</span></div>
+    <div><strong>English C1</strong><span data-i18n="f4b">EF SET 65/100, reading and listening at C2</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="proj_title">Selected projects</h2>
+      <span class="mono" data-i18n="proj_range">2023 to 2026</span>
+    </div>
+
+    <article class="featured">
+      <div class="body">
+        <span class="badge mono" data-i18n="feat_badge">2nd Runner-up · COMPSPHERE 12 · Project Lead</span>
+        <h3>RantaiAsa</h3>
+        <p data-i18n="feat_p">An anti-fraud verification layer for social aid (bansos) across West Java's 27 regencies and cities. A logistic regression model trained on BPS poverty data scores each household. Three smart contracts on Polygon record identities, disbursements, and public reports, and a map dashboard lets anyone audit where aid went. NIK numbers stay off the chain: the backend hashes them with HMAC-SHA256.</p>
+        <p class="myrole" data-i18n="feat_role">My part: led the 3-person team and built the FastAPI AI engine, the Express API gateway, and the blockchain oracle.</p>
+        <div class="tags"><span>Polygon Amoy</span><span>Solidity · Hardhat</span><span>FastAPI · scikit-learn</span><span>Express</span><span>React · Leaflet</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://rantaiasa.xyz" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="feat_live">Open rantaiasa.xyz</span></a>
+          <a class="btn ghost" href="https://github.com/randkurn/Rantai-Asa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="code">Source code</span></a>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="metrics mono">
+          <div><b>0.934</b><span>ROC-AUC</span></div>
+          <div><b>27</b><span data-i18n="m_regions">regions mapped</span></div>
+          <div><b>18</b><span data-i18n="m_tests">contract tests passing</span></div>
+        </div>
+        <div class="chain"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </article>
+
+    <div class="filters" id="pfilters" style="margin-top:40px">
+      <button class="on" data-f="all" data-i18n="fl_all">All</button>
+      <button data-f="hw" data-i18n="fl_hw">Hardware &amp; IoT</button>
+      <button data-f="ai" data-i18n="fl_ai">AI &amp; Data</button>
+      <button data-f="sw" data-i18n="fl_sw">Software &amp; Web</button>
+      <button data-f="social" data-i18n="fl_social">Community</button>
+    </div>
+
+    <div class="grid" id="projects">
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span>IoT × ML</span><span>2026</span></div>
+        <h3>SMART-WHEEL</h3>
+        <p data-i18n="p_wheel">Real-time monitoring dashboard for a mini wheelchair prototype. An ESP32 streams IMU, ToF, and seat-pressure data over MQTT or Firebase. The dashboard shows the surface type the model predicts, an obstacle radar, and a live 3D model of the chair.</p>
+        <div class="tags"><span>ESP32</span><span>MQTT</span><span>Firebase</span><span>React · TypeScript</span><span>Three.js</span></div>
+        <a class="plink mono" href="https://github.com/randkurn/Smart-Wheel-Project-IoT-x-ML" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="proj" data-c="ai">
+        <div class="top mono"><span data-i18n="t_forecast">Forecasting</span><span>2026</span></div>
+        <h3 data-i18n="p_energy_t">Building Energy Forecast</h3>
+        <p data-i18n="p_energy">Hourly electricity forecast for an office building in Bandung. I built the features, model, and evaluation. A HistGradientBoosting model cut the error from 24.3 kWh (same-hour-last-week baseline) to 4.9 kWh MAE, about 3.4% of average load.</p>
+        <div class="tags"><span>scikit-learn</span><span>pandas</span><span>FastAPI</span><span>Streamlit</span></div>
+        <a class="plink mono" href="https://github.com/randkurn/Prediksi-Konsumsi-Listrik-Gedung" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="proj" data-c="social">
+        <div class="top mono"><span data-i18n="t_comm">Community program</span><span>2026</span></div>
+        <h3>KARISMA</h3>
+        <p data-i18n="p_karisma">Empowerment program for poultry farmers in Desa Karoya. We ran alternative-feed production, circular farming lessons, and basic business management sessions.</p>
+        <div class="tags"><span>Circular economy</span><span>Field work</span></div>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span>Embedded · Data</span><span>2025</span></div>
+        <h3 data-i18n="p_pond_t">Pond Water Quality Monitor</h3>
+        <p data-i18n="p_pond">Sensor node that reads pond water conditions and sends the data to an analytics pipeline. Built for the Sensors &amp; Embedded Systems and AI &amp; Data Analytics courses.</p>
+        <div class="tags"><span>Sensors</span><span>Microcontroller</span><span>Data analytics</span></div>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span data-i18n="t_med">Medical training</span><span>2025</span></div>
+        <h3>SIGEMA</h3>
+        <p data-i18n="p_sigema">Training doll for nursing students. LEDs and audio cues react in real time to how a trainee holds an infant and lays it down to sleep.</p>
+        <div class="tags"><span>Real-time feedback</span><span>LED</span><span>Audio</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span data-i18n="t_game">2D game</span><span>2025</span></div>
+        <h3>Petualangan Hijau</h3>
+        <p data-i18n="p_hijau">Educational adventure game in Java 21. Players sort waste into organic, inorganic, and hazardous bins, trade it at a waste bank for seedlings, and plant trees to prevent floods. An environment meter tracks how clean the village gets.</p>
+        <div class="tags"><span>Java 21</span><span>Tiled maps</span><span>Game design</span></div>
+        <a class="plink mono" href="https://github.com/randkurn/PetualanganHijau" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="proj" data-c="social">
+        <div class="top mono"><span data-i18n="t_lit">Digital literacy</span><span>2025</span></div>
+        <h3 data-i18n="p_lib_t">Offline Digital Library</h3>
+        <p data-i18n="p_lib">Local library server for Desa Wiyata Tech, Purwakarta. Students can read digital books without an internet connection.</p>
+        <div class="tags"><span>Local network</span><span>Rural access</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span data-i18n="t_console">Console app · C</span><span>2024–2025</span></div>
+        <h3>kenyangGizi</h3>
+        <p data-i18n="p_gizi">Nutrition assistant built by a 6-person team. Users take a lifestyle survey, get BMI, BMR, and TDEE results with a daily calorie target, and order meals. Admins manage menus, orders, and statistics.</p>
+        <div class="tags"><span>C</span><span>CSV storage</span><span>GitHub Actions</span></div>
+        <a class="plink mono" href="https://github.com/randkurn/kenyangGizi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="proj" data-c="ai">
+        <div class="top mono"><span data-i18n="t_bot">Chatbot</span><span>2024</span></div>
+        <h3>RZ Discord Bot</h3>
+        <p data-i18n="p_bot">Discord bot for a SA-MP gaming community. It answers members through the OpenAI API, shows live server status and player counts, and looks up ban records in MySQL.</p>
+        <div class="tags"><span>Node.js</span><span>discord.js</span><span>OpenAI API</span><span>MySQL</span></div>
+        <a class="plink mono" href="https://github.com/randkurn/rz-discord-bot" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="proj" data-c="hw">
+        <div class="top mono"><span data-i18n="t_proto">Prototype</span><span>2024–2025</span></div>
+        <h3 data-i18n="p_bridge_t">Bridge Safety Prototype</h3>
+        <p data-i18n="p_bridge">Vibration sensors on a bridge model detect earthquake movement and trigger an alarm as it happens.</p>
+        <div class="tags"><span>Sensors</span><span>Alarm system</span></div>
+      </article>
+      <article class="proj" data-c="sw">
+        <div class="top mono"><span>Marketplace · Esports</span><span>2023–2024</span></div>
+        <h3>Spiel Store &amp; Spiel Organizer</h3>
+        <p data-i18n="p_spiel">Online store for premium game accounts with a middleman service that holds payment until both sides confirm. I also ran esports tournaments under the brand and designed its logo and posters.</p>
+        <div class="tags"><span>E-commerce</span><span>Escrow</span><span>Branding</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="exp_title">Experience</h2><span class="mono" data-i18n="exp_sub">Work &amp; teaching</span></div>
+    <div class="timeline">
+      <div class="job">
+        <div class="when mono" data-i18n="d_amary">2026 – Present</div>
+        <div>
+          <h3 data-i18n="h_amary">Founder &amp; Owner</h3>
+          <div class="org">Amary Project · <a class="ilink" href="https://www.instagram.com/amary.project/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@amary.project</a></div>
+          <ul data-i18n="j_amary">
+            <li>Run a creative studio serving Bekasi, Karawang, Purwakarta, and Bandung with event photobooth, photo and video, and portfolio or custom websites.</li>
+            <li>Built the photobooth cloud backend and web platform with Node.js, Express, and Multer to handle photo uploads.</li>
+            <li>Covered campus events such as PGSD Fair and designed the studio's brand identity.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono" data-i18n="d_free">Jul 2025 – Present</div>
+        <div>
+          <h3>Freelance Web Developer &amp; Content Creator</h3>
+          <div class="org" data-i18n="o_free">Self-employed · Hybrid</div>
+          <ul data-i18n="j_free">
+            <li>Built and maintained responsive websites for 5+ clients with Laravel and MySQL.</li>
+            <li>Turned client requirements into technical specs and UI flows.</li>
+            <li>Grew a gaming and education channel to 40k+ views and 60+ new followers in three months.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono" data-i18n="d_lazy">Jan 2026 – Apr 2026</div>
+        <div>
+          <h3>Marketing Creative &amp; Crew Outlet</h3>
+          <div class="org">Lazy Potato Gaming House · Bekasi</div>
+          <ul data-i18n="j_lazy">
+            <li>Planned and shot TikTok and Reels content that positioned the outlet as a place to date, hang out, and play.</li>
+            <li>Ran the outlet's social accounts and designed promo materials.</li>
+            <li>Served food and drinks, handled orders and payments, and kept the station clean.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono" data-i18n="d_smp">Sep 2025 – Dec 2025</div>
+        <div>
+          <h3 data-i18n="h_smp">Mechatronics Extracurricular Coach</h3>
+          <div class="org">SMPN 1 Purwakarta</div>
+          <ul data-i18n="j_smp">
+            <li>Taught junior high students electronics, robotics, and basic programming.</li>
+            <li>Designed hands-on projects and mentored teams for competitions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono" data-i18n="d_apindo">Jul 2022 – Oct 2022</div>
+        <div>
+          <h3>Digital Marketing Intern</h3>
+          <div class="org">CV Apindo Brother Sukses · Bekasi</div>
+          <ul data-i18n="j_apindo">
+            <li>Ran SEO and social media for a dropshipping catalogue.</li>
+            <li>Researched and inspected products, then shortlisted the ones worth selling.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when mono" data-i18n="d_upi">Aug 2024 – Present</div>
+        <div>
+          <h3 data-i18n="h_upi">B.Eng. Mechatronics &amp; Artificial Intelligence</h3>
+          <div class="org">Universitas Pendidikan Indonesia, Kampus Purwakarta · GPA 3.81 / 4.00</div>
+          <ul><li data-i18n="j_smk">Previously: Software Engineering, SMKN 5 Kota Bekasi (2021–2024), average score 87 / 100.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="lead_title">Leadership &amp; programs</h2><span class="mono" data-i18n="lead_sub">2026 roles</span></div>
+    <div class="roles">
+      <div class="role"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>Google Student Ambassador</h3><p data-i18n="r_gsa">2026 Batch 2, representing Universitas Pendidikan Indonesia, Kampus Purwakarta.</p></div></div>
+      <div class="role"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-game"/></svg></div><div><h3>UNITY Student Warchief</h3><p data-i18n="r_unity">UniPin Community. I represent UPI Kampus Purwakarta in UniPin's campus esports network.</p></div></div>
+      <div class="role"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></div><div><h3 data-i18n="r_kom_t">Head of Communication &amp; Information</h3><p data-i18n="r_kom">HIMATRONIKA-AI 2026. I lead the department that runs the association's website articles, Instagram, and publications.</p></div></div>
+      <div class="role"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></div><div><h3 data-i18n="r_esp_t">Head of Esports Division</h3><p data-i18n="r_esp">UPI Kampus Purwakarta, 2026. I lead the campus esports division.</p></div></div>
+    </div>
+
+    <div class="events">
+      <div class="event"><span class="mono">Mar 2025 · Head of Hacker Division</span><h4>Algorithmia Fest 2.0</h4><p data-i18n="e_algo">Handled registration for 100+ participants and invited 10+ high schools in Purwakarta.</p></div>
+      <div class="event"><span class="mono">Jan 2025 · Chief Executive</span><h4>HIMATRONIKA-AI Leaders' Prep</h4><p data-i18n="e_lp">Ran leadership training for 190+ incoming officers.</p></div>
+      <div class="event"><span class="mono">2023–2024 · Team Leader</span><h4>OURTHINKS</h4><p data-i18n="e_our">Led a 5-person student team across product and event projects using Agile sprints.</p></div>
+      <div class="event"><span class="mono">Jul 2025 · Chief Executive</span><h4>ISOLA Sport Fest 2025</h4><p data-i18n="e_isola">High school sports competition in Purwakarta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="des_title">Design &amp; media</h2>
+      <a class="mono" href="assets/Randy_Design_Portfolio.pdf" target="_blank" rel="noopener" data-i18n="des_pdf">Full design portfolio (PDF) ↗</a>
+    </div>
+    <div class="filters" id="gfilters">
+      <button class="on" data-f="all" data-i18n="fl_all">All</button>
+      <button data-f="poster" data-i18n="g_poster">Posters</button>
+      <button data-f="story" data-i18n="g_story">Stories</button>
+      <button data-f="logo" data-i18n="g_logo">Logos</button>
+      <button data-f="photo" data-i18n="g_photo">Photo &amp; video</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-spiel-champion.jpg" alt="Spiel The Champion tournament poster"><figcaption>Spiel The Champion S3 · poster</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-organizer.jpg" alt="Spiel Organizer logo"><figcaption>Spiel Organizer · logo</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-pilpres-mkb.jpg" alt="PILPRES MKB 2026 poster"><figcaption>PILPRES MKB 2026 · poster</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/video-cerita-akhir.jpg" alt="Still from the short film Cerita Akhir"><figcaption>Cerita Akhir · short film</figcaption></figure>
+      <figure data-c="story"><img loading="lazy" src="assets/work/story-himatronika-sosialisasi.jpg" alt="HIMATRONIKA-AI 2026 outreach story"><figcaption>HIMATRONIKA-AI 2026 · story</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-tournament.jpg" alt="Spiel The Champion tournament logo"><figcaption>Spiel Tournament · logo</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-lomba-nasional.jpg" alt="National online competition poster"><figcaption>National online competition · poster</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/design-photo-futsal.jpg" alt="Futsal match photo edit"><figcaption>Futsal match · photo edit</figcaption></figure>
+      <figure data-c="story"><img loading="lazy" src="assets/work/story-isf-matchday.jpg" alt="ISF 2025 match day story"><figcaption>ISF 2025 match day · story</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-utiwi.jpg" alt="utiwi logo"><figcaption>utiwi · logo</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-filming.jpg" alt="Behind the scenes filming"><figcaption>Behind the scenes · photography</figcaption></figure>
+      <figure data-c="poster"><img loading="lazy" src="assets/work/poster-spiel-tournament.jpg" alt="Spiel tournament registration poster"><figcaption>Spiel tournament · poster</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-spiel-store.jpg" alt="Spiel Store logo"><figcaption>Spiel Store · logo</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-rose.jpg" alt="White rose photograph"><figcaption>Photography</figcaption></figure>
+      <figure data-c="logo"><img loading="lazy" src="assets/work/logo-a.jpg" alt="Amary Project logo"><figcaption>Amary Project · logo</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/video-still.jpg" alt="Short film still"><figcaption>Short film · still</figcaption></figure>
+      <figure data-c="photo"><img loading="lazy" src="assets/work/photo-camera.jpg" alt="Camera on set"><figcaption>Photography</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="sk_title">Skills &amp; certifications</h2><span class="mono" data-i18n="sk_sub">Toolbox</span></div>
+    <div class="skills">
+      <div class="skill"><h3 data-i18n="sk_hw">Hardware &amp; IoT</h3><div class="tags"><span>ESP32</span><span>Sensors</span><span>MQTT</span><span>Firebase</span><span>Robotics</span><span>Electronics</span></div></div>
+      <div class="skill"><h3 data-i18n="sk_ai">AI &amp; Data</h3><div class="tags"><span>Python</span><span>scikit-learn</span><span>pandas</span><span>FastAPI</span><span>Streamlit</span><span>OpenAI API</span></div></div>
+      <div class="skill"><h3 data-i18n="sk_web">Web &amp; Blockchain</h3><div class="tags"><span>React</span><span>TypeScript</span><span>Node.js · Express</span><span>Laravel</span><span>PHP</span><span>MySQL</span><span>PostgreSQL</span><span>Solidity · Hardhat</span></div></div>
+      <div class="skill"><h3 data-i18n="sk_des">Design &amp; media</h3><div class="tags"><span>Figma</span><span>Photoshop</span><span>Lightroom</span><span>Canva</span><span>CapCut</span></div></div>
+    </div>
+    <div class="certs">
+      <div class="cert"><div><b>SQL and Relational Databases 101</b><span>IBM Developer Skills Network</span></div><span class="mono" data-i18n="c1d">Dec 2025</span></div>
+      <div class="cert"><div><b>School Website Application</b><span>PT Federal Nittan Industries</span></div><span class="mono" data-i18n="c2d">May 2024</span></div>
+      <div class="cert"><div><b>EF SET English Certificate · C1 Advanced (65/100)</b><span><a class="ilink" href="https://cert.efset.org/id/HKia6R" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-badge"/></svg><span data-i18n="verify">EF Standard English Test · verify</span></a></span></div><span class="mono" data-i18n="c3d">Oct 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-top:none">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="mono kicker" style="color:var(--accent)" data-i18n="status">Open to internships</span>
+        <h2 data-i18n="ct_h">Looking for a team that ships hardware, AI, or web products.</h2>
+        <p class="ilink" style="color:#b9b9c3"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ct_p">Based in Bekasi and Purwakarta, West Java. Email gets the fastest reply.</span></p>
+      </div>
+      <ul>
+        <li><a href="mailto:randy@upi.edu"><span class="cl"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span><span>randy@upi.edu</span></a></li>
+        <li><a href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener"><span class="cl"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</span><span>in/randkurn</span></a></li>
+        <li><a href="https://github.com/randkurn" target="_blank" rel="noopener"><span class="cl"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</span><span>randkurn</span></a></li>
+        <li><a href="https://wa.me/6281398544575" target="_blank" rel="noopener"><span class="cl"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</span><span>+62 813 9854 4575</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>© <span id="yr">2026</span> Muhammad Randy Kurniawan</span><span>randkurn.xyz</span></div></footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
+
+<script>
+const ID = {
+  nav_projects:"Proyek", nav_exp:"Pengalaman", nav_lead:"Organisasi", nav_design:"Desain", nav_skills:"Keahlian", nav_contact:"Kontak",
+  status:"Terbuka untuk magang",
+  type_pre:"Saya membangun",
+  hero_lead:"Saya mahasiswa Mekatronika dan Kecerdasan Buatan di Universitas Pendidikan Indonesia, Kampus Purwakarta. Saya merangkai sensor, machine learning, dan dashboard web menjadi sistem yang bisa langsung dipakai, lalu mendesain kampanye untuk mempromosikannya.",
+  btn_cv:"Unduh CV",
+  f1a:"Juara 3", f1b:"Hackathon Web3 COMPSPHERE 12, sebagai project lead", f2b:"IPK, Mekatronika &amp; AI, UPI", f3b:"Student Ambassador, 2026 Batch 2", f4b:"EF SET 65/100, membaca dan mendengar level C2",
+  proj_title:"Proyek pilihan", proj_range:"2023 sampai 2026",
+  feat_badge:"Juara 3 · COMPSPHERE 12 · Project Lead",
+  feat_p:"Lapisan verifikasi anti-fraud untuk bantuan sosial di 27 kabupaten/kota Jawa Barat. Model logistic regression yang dilatih dengan data kemiskinan BPS menilai kelayakan tiap rumah tangga. Tiga smart contract di Polygon mencatat identitas, penyaluran, dan laporan warga, lalu dashboard peta memungkinkan siapa pun mengaudit ke mana bantuan mengalir. NIK tidak pernah masuk blockchain karena backend mengubahnya dengan HMAC-SHA256.",
+  feat_role:"Peran saya: memimpin tim 3 orang dan membangun AI engine FastAPI, API gateway Express, serta oracle blockchain.",
+  feat_live:"Buka rantaiasa.xyz", code:"Kode sumber", m_regions:"wilayah dipetakan", m_tests:"tes kontrak lulus",
+  fl_all:"Semua", fl_hw:"Hardware &amp; IoT", fl_ai:"AI &amp; Data", fl_sw:"Software &amp; Web", fl_social:"Komunitas",
+  p_wheel:"Dashboard pemantauan real-time untuk prototipe kursi roda mini. ESP32 mengirim data IMU, ToF, dan sensor tekanan kursi lewat MQTT atau Firebase. Dashboard menampilkan jenis lintasan hasil prediksi model, radar rintangan, dan model 3D kursi yang bergerak langsung.",
+  t_forecast:"Peramalan", p_energy_t:"Prediksi Konsumsi Listrik Gedung",
+  p_energy:"Prakiraan listrik per jam untuk gedung perkantoran di Bandung. Saya mengerjakan fitur, model, dan evaluasinya. Model HistGradientBoosting menurunkan galat dari 24,3 kWh (baseline jam yang sama minggu lalu) menjadi MAE 4,9 kWh, sekitar 3,4% dari rata-rata beban.",
+  t_comm:"Program pengabdian", p_karisma:"Program pemberdayaan peternak unggas Desa Karoya. Kami menjalankan produksi pakan alternatif, edukasi peternakan sirkular, dan pelatihan manajemen usaha.",
+  p_pond_t:"Monitoring Kualitas Air Kolam", p_pond:"Node sensor yang membaca kondisi air kolam dan mengirim datanya ke pipeline analitik. Dibuat untuk mata kuliah Sensor dan Sistem Tertanam serta AI dan Data Analitik.",
+  t_med:"Pelatihan keperawatan", p_sigema:"Boneka simulasi untuk mahasiswa keperawatan. LED dan suara merespons secara real-time cara peserta menggendong bayi dan menidurkannya.",
+  t_game:"Game 2D", p_hijau:"Game petualangan edukatif berbasis Java 21. Pemain memilah sampah organik, anorganik, dan B3, menukarnya di bank sampah untuk membeli bibit, lalu menanam pohon untuk mencegah banjir. Meter lingkungan menunjukkan seberapa bersih desanya.",
+  t_lit:"Literasi digital", p_lib_t:"Perpustakaan Digital Offline", p_lib:"Server perpustakaan lokal untuk Desa Wiyata Tech, Purwakarta. Siswa bisa membaca buku digital tanpa koneksi internet.",
+  t_console:"Aplikasi konsol · C", p_gizi:"Asisten gizi buatan tim 6 orang. Pengguna mengisi survei pola hidup, mendapat hasil BMI, BMR, dan TDEE beserta target kalori harian, lalu bisa memesan makanan. Admin mengelola menu, pesanan, dan statistik.",
+  t_bot:"Chatbot", p_bot:"Bot Discord untuk komunitas game SA-MP. Bot menjawab anggota lewat OpenAI API, menampilkan status server dan jumlah pemain, serta mencari data ban di MySQL.",
+  t_proto:"Prototipe", p_bridge_t:"Prototipe Keamanan Jembatan", p_bridge:"Sensor getaran pada model jembatan mendeteksi gempa dan langsung membunyikan alarm.",
+  p_spiel:"Toko online akun game premium dengan layanan rekber yang menahan pembayaran sampai kedua pihak setuju. Saya juga mengadakan turnamen esports dengan brand ini serta mendesain logo dan posternya.",
+  exp_title:"Pengalaman", exp_sub:"Kerja &amp; mengajar",
+  d_amary:"2026 – Sekarang", h_amary:"Founder &amp; Owner",
+  j_amary:"<li>Menjalankan studio kreatif untuk wilayah Bekasi, Karawang, Purwakarta, dan Bandung dengan layanan photobooth acara, foto dan video, serta website portofolio atau custom.</li><li>Membangun backend cloud photobooth dan platform web dengan Node.js, Express, dan Multer untuk menangani unggahan foto.</li><li>Meliput acara kampus seperti PGSD Fair dan mendesain identitas brand studio.</li>",
+  d_free:"Jul 2025 – Sekarang", o_free:"Mandiri · Hybrid",
+  j_free:"<li>Membangun dan merawat website responsif untuk 5+ klien dengan Laravel dan MySQL.</li><li>Menerjemahkan kebutuhan klien menjadi spesifikasi teknis dan alur UI.</li><li>Menumbuhkan kanal konten gaming dan edukasi hingga 40rb+ views dan 60+ pengikut baru dalam tiga bulan.</li>",
+  d_lazy:"Jan 2026 – Apr 2026",
+  j_lazy:"<li>Merencanakan dan merekam konten TikTok dan Reels yang memposisikan outlet sebagai tempat date, nongkrong, dan main game.</li><li>Mengelola media sosial outlet dan mendesain materi promosi.</li><li>Menyajikan makanan dan minuman, melayani pesanan dan pembayaran, serta menjaga kebersihan outlet.</li>",
+  d_smp:"Sep 2025 – Des 2025", h_smp:"Pelatih Ekstrakurikuler Mekatronika",
+  j_smp:"<li>Mengajar siswa SMP elektronika, robotika, dan dasar pemrograman.</li><li>Merancang proyek praktik dan membimbing tim untuk lomba.</li>",
+  d_apindo:"Jul 2022 – Okt 2022",
+  j_apindo:"<li>Menjalankan SEO dan media sosial untuk katalog dropshipping.</li><li>Meriset dan memeriksa produk, lalu memilih yang layak dijual.</li>",
+  d_upi:"Agu 2024 – Sekarang", h_upi:"S.T. Mekatronika &amp; Kecerdasan Buatan",
+  j_smk:"Sebelumnya: Rekayasa Perangkat Lunak, SMKN 5 Kota Bekasi (2021–2024), nilai rata-rata 87 / 100.",
+  lead_title:"Organisasi &amp; program", lead_sub:"Peran 2026",
+  r_gsa:"2026 Batch 2, mewakili Universitas Pendidikan Indonesia, Kampus Purwakarta.",
+  r_unity:"UniPin Community. Saya mewakili UPI Kampus Purwakarta di jaringan esports kampus UniPin.",
+  r_kom_t:"Ketua Departemen Kominfo", r_kom:"HIMATRONIKA-AI 2026. Departemen saya mengelola artikel website himpunan, Instagram, dan publikasi.",
+  r_esp_t:"Ketua Cabang Olahraga Esport", r_esp:"UPI Kampus Purwakarta, 2026. Saya memimpin cabang esports kampus.",
+  e_algo:"Mengelola pendaftaran 100+ peserta dan mengundang 10+ SMA di Purwakarta.",
+  e_lp:"Menjalankan pelatihan kepemimpinan untuk 190+ pengurus baru.",
+  e_our:"Memimpin tim mahasiswa 5 orang di proyek produk dan event dengan sprint Agile.",
+  e_isola:"Kompetisi olahraga tingkat SMA di Purwakarta.",
+  des_title:"Desain &amp; media", des_pdf:"Portofolio desain lengkap (PDF) ↗",
+  g_poster:"Poster", g_story:"Story", g_logo:"Logo", g_photo:"Foto &amp; video",
+  sk_title:"Keahlian &amp; sertifikasi", sk_sub:"Perkakas", sk_hw:"Hardware &amp; IoT", sk_ai:"AI &amp; Data", sk_web:"Web &amp; Blockchain", sk_des:"Desain &amp; media",
+  c1d:"Des 2025", c2d:"Mei 2024", c3d:"Okt 2026", verify:"EF Standard English Test · verifikasi",
+  ct_h:"Mencari tim yang membangun produk hardware, AI, atau web.",
+  ct_p:"Berdomisili di Bekasi dan Purwakarta, Jawa Barat. Email paling cepat dibalas."
+};
+const META = {
+  en:{title:"Muhammad Randy Kurniawan · Mechatronics & AI", desc:"Mechatronics and AI student at Universitas Pendidikan Indonesia. IoT prototypes, ML models, and web apps. Project lead of RantaiAsa, 2nd runner-up at COMPSPHERE 12."},
+  id:{title:"Muhammad Randy Kurniawan · Mekatronika & AI", desc:"Mahasiswa Mekatronika dan AI Universitas Pendidikan Indonesia. Prototipe IoT, model ML, dan aplikasi web. Project lead RantaiAsa, juara 3 COMPSPHERE 12."}
+};
+
+const PHRASES={
+  en:["sensor prototypes","machine learning models","real-time IoT dashboards","Web3 tools for public audits","websites for real clients"],
+  id:["prototipe berbasis sensor","model machine learning","dashboard IoT real-time","alat audit publik berbasis Web3","website untuk klien sungguhan"]
+};
+let curLang='en', pi=0, ci=0, del=false, tmr=null;
+const typedEl=document.getElementById('typed');
+const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  const list=PHRASES[curLang], w=list[pi%list.length];
+  if(still){typedEl.textContent=w;pi++;tmr=setTimeout(tick,2600);return}
+  ci+=del?-1:1; typedEl.textContent=w.slice(0,ci);
+  let d=del?35:70;
+  if(!del&&ci===w.length){del=true;d=1600}
+  else if(del&&ci===0){del=false;pi++;d=300}
+  tmr=setTimeout(tick,d);
+}
+function restartType(l){curLang=l;pi=0;ci=0;del=false;clearTimeout(tmr);tick()}
+const nodes=[...document.querySelectorAll('[data-i18n]')];
+const EN={}; nodes.forEach(n=>{EN[n.dataset.i18n]=n.innerHTML});
+function setLang(l){
+  nodes.forEach(n=>{const k=n.dataset.i18n; const v=l==='id'?ID[k]:EN[k]; if(v!==undefined) n.innerHTML=v});
+  document.documentElement.lang=l;
+  document.title=META[l].title;
+  document.querySelector('meta[name=description]').setAttribute('content',META[l].desc);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+  restartType(l);
+}
+let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');
+const browser=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();
+const start=(q==='id'||q==='en')?q:(saved||(browser.startsWith('id')||browser.startsWith('ms')?'id':'en'));
+if(start==='id') setLang('id'); else restartType('en');
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+function filter(bar,items){
+  bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    items.forEach(it=>it.classList.toggle('hide',b.dataset.f!=='all'&&it.dataset.c!==b.dataset.f));
+  }));
+}
+filter(document.getElementById('pfilters'),document.querySelectorAll('#projects .proj'));
+filter(document.getElementById('gfilters'),document.querySelectorAll('#gallery figure'));
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('#gallery figure').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
