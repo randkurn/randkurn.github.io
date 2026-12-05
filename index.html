@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Randy Kurniawan · Mechatronics & AI</title>
+<title>Muhammad Randy Kurniawan · AI &amp; Game Development</title>
 <meta name="description" content="Mechatronics and AI engineering student at Universitas Pendidikan Indonesia. Sensor systems, web apps, and design. Second runner-up, COMPSPHERE 12 International Web3 Hackathon.">
-<meta property="og:title" content="Muhammad Randy Kurniawan · Mechatronics & AI">
+<meta property="og:title" content="Muhammad Randy Kurniawan · AI & Game Development">
 <meta property="og:description" content="IoT prototypes, ML models, and web apps. Project lead of RantaiAsa. Open to internships.">
 <meta property="og:url" content="https://randkurn.xyz">
 <meta property="og:type" content="website">
@@ -207,6 +207,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .caret{display:inline-block;width:3px;height:.9em;background:var(--accent);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.caret{animation:none}}
+.proj.wide{grid-column:span 2}
+.proj .shot{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:4px}
+.proj p.myrole2{color:var(--ink);font-size:14px;flex:0}
+@media (max-width:560px){.proj.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -251,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <div class="wrap hero">
   <span class="status mono"><i class="dot"></i><span data-i18n="status">Open to internships</span></span>
   <h1 class="me">Muhammad Randy Kurniawan</h1>
-  <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">sensor prototypes</span><span class="caret" aria-hidden="true"></span></p>
+  <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">2D games in Java</span><span class="caret" aria-hidden="true"></span></p>
   <p class="lead" data-i18n="hero_lead">I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, Kampus Purwakarta. I connect sensors, machine learning, and web dashboards into systems people can use, and I design the campaigns that promote them.</p>
   <div class="actions">
     <a class="btn primary" href="assets/CV_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="btn_cv">Download CV</span></a>
@@ -306,6 +310,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
 
     <div class="grid" id="projects">
+      <article class="proj wide" data-c="hw">
+        <img class="shot" src="assets/work/moaq-setup.jpg" alt="MOAQ water monitoring prototype: sensor rig, aquarium, and web dashboard on a laptop and phone" loading="lazy">
+        <div class="top mono"><span data-i18n="t_moaq">IoT · Best project, Sensor course</span><span>2026</span></div>
+        <h3 data-i18n="p_pond_t">MOAQ: Pond Water Quality Monitor</h3>
+        <p data-i18n="p_pond">A 10-person team build that checks pond water every 10 minutes. Pumps fill a small chamber, a stirrer mixes it, and pH, TDS, and turbidity sensors read it for 20 seconds before the chamber drains. An Arduino Uno runs the sensors and actuators, and an ESP32 with a TFT screen and keypad sends the data over MQTT. Our lecturer named it the best project in the Sensors &amp; Embedded Systems course.</p>
+        <p class="myrole2" data-i18n="p_pond_role">My part: the MySQL schema for sensor logs, the CodeIgniter 4 backend, and the MQTT setup that feeds the live dashboard.</p>
+        <div class="tags"><span>ESP32 · Arduino</span><span>MQTT</span><span>CodeIgniter 4</span><span>MySQL</span><span>Chart.js</span></div>
+        <a class="plink mono" href="https://github.com/Aufazahron/moaq" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </article>
       <article class="proj" data-c="hw">
         <div class="top mono"><span>IoT × ML</span><span>2026</span></div>
         <h3>SMART-WHEEL</h3>
@@ -325,12 +338,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3>KARISMA</h3>
         <p data-i18n="p_karisma">Empowerment program for poultry farmers in Desa Karoya. We ran alternative-feed production, circular farming lessons, and basic business management sessions.</p>
         <div class="tags"><span>Circular economy</span><span>Field work</span></div>
-      </article>
-      <article class="proj" data-c="hw">
-        <div class="top mono"><span>Embedded · Data</span><span>2025</span></div>
-        <h3 data-i18n="p_pond_t">Pond Water Quality Monitor</h3>
-        <p data-i18n="p_pond">Sensor node that reads pond water conditions and sends the data to an analytics pipeline. Built for the Sensors &amp; Embedded Systems and AI &amp; Data Analytics courses.</p>
-        <div class="tags"><span>Sensors</span><span>Microcontroller</span><span>Data analytics</span></div>
       </article>
       <article class="proj" data-c="hw">
         <div class="top mono"><span data-i18n="t_med">Medical training</span><span>2025</span></div>
@@ -568,7 +575,7 @@ const ID = {
   t_forecast:"Peramalan", p_energy_t:"Prediksi Konsumsi Listrik Gedung",
   p_energy:"Prakiraan listrik per jam untuk gedung perkantoran di Bandung. Saya mengerjakan fitur, model, dan evaluasinya. Model HistGradientBoosting menurunkan galat dari 24,3 kWh (baseline jam yang sama minggu lalu) menjadi MAE 4,9 kWh, sekitar 3,4% dari rata-rata beban.",
   t_comm:"Program pengabdian", p_karisma:"Program pemberdayaan peternak unggas Desa Karoya. Kami menjalankan produksi pakan alternatif, edukasi peternakan sirkular, dan pelatihan manajemen usaha.",
-  p_pond_t:"Monitoring Kualitas Air Kolam", p_pond:"Node sensor yang membaca kondisi air kolam dan mengirim datanya ke pipeline analitik. Dibuat untuk mata kuliah Sensor dan Sistem Tertanam serta AI dan Data Analitik.",
+  t_moaq:"IoT · Proyek terbaik mata kuliah Sensor", p_pond_t:"MOAQ: Monitoring Kualitas Air Kolam", p_pond:"Proyek tim 10 orang yang memeriksa air kolam setiap 10 menit. Pompa mengisi chamber kecil, pengaduk mencampur airnya, lalu sensor pH, TDS, dan turbidity membaca selama 20 detik sebelum chamber dikuras. Arduino Uno mengendalikan sensor dan aktuator, sedangkan ESP32 dengan layar TFT dan keypad mengirim data lewat MQTT. Dosen kami menetapkannya sebagai proyek terbaik di mata kuliah Sensor dan Sistem Tertanam.", p_pond_role:"Bagian saya: skema MySQL untuk log sensor, backend CodeIgniter 4, dan konfigurasi MQTT yang mengisi dashboard real-time.",
   t_med:"Pelatihan keperawatan", p_sigema:"Boneka simulasi untuk mahasiswa keperawatan. LED dan suara merespons secara real-time cara peserta menggendong bayi dan menidurkannya.",
   t_game:"Game 2D", p_hijau:"Game petualangan edukatif berbasis Java 21. Pemain memilah sampah organik, anorganik, dan B3, menukarnya di bank sampah untuk membeli bibit, lalu menanam pohon untuk mencegah banjir. Meter lingkungan menunjukkan seberapa bersih desanya.",
   t_lit:"Literasi digital", p_lib_t:"Perpustakaan Digital Offline", p_lib:"Server perpustakaan lokal untuk Desa Wiyata Tech, Purwakarta. Siswa bisa membaca buku digital tanpa koneksi internet.",
@@ -607,13 +614,13 @@ const ID = {
   ct_p:"Berdomisili di Bekasi dan Purwakarta, Jawa Barat. Email paling cepat dibalas."
 };
 const META = {
-  en:{title:"Muhammad Randy Kurniawan · Mechatronics & AI", desc:"Mechatronics and AI student at Universitas Pendidikan Indonesia. IoT prototypes, ML models, and web apps. Project lead of RantaiAsa, 2nd runner-up at COMPSPHERE 12."},
-  id:{title:"Muhammad Randy Kurniawan · Mekatronika & AI", desc:"Mahasiswa Mekatronika dan AI Universitas Pendidikan Indonesia. Prototipe IoT, model ML, dan aplikasi web. Project lead RantaiAsa, juara 3 COMPSPHERE 12."}
+  en:{title:"Muhammad Randy Kurniawan · AI & Game Development", desc:"Mechatronics and AI student at Universitas Pendidikan Indonesia. IoT prototypes, ML models, and web apps. Project lead of RantaiAsa, 2nd runner-up at COMPSPHERE 12."},
+  id:{title:"Muhammad Randy Kurniawan · AI & Game Development", desc:"Mahasiswa Mekatronika dan AI Universitas Pendidikan Indonesia. Prototipe IoT, model ML, dan aplikasi web. Project lead RantaiAsa, juara 3 COMPSPHERE 12."}
 };
 
 const PHRASES={
-  en:["sensor prototypes","machine learning models","real-time IoT dashboards","Web3 tools for public audits","websites for real clients"],
-  id:["prototipe berbasis sensor","model machine learning","dashboard IoT real-time","alat audit publik berbasis Web3","website untuk klien sungguhan"]
+  en:["2D games in Java","machine learning models","real-time IoT dashboards","Web3 tools for public audits","websites for real clients"],
+  id:["game 2D berbasis Java","model machine learning","dashboard IoT real-time","alat audit publik berbasis Web3","website untuk klien sungguhan"]
 };
 let curLang='en', pi=0, ci=0, del=false, tmr=null;
 const typedEl=document.getElementById('typed');
