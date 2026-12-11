@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaperMen Kamera Api</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.4 system-ui,sans-serif;max-width:440px;margin:0 auto;padding:16px;background:#121314;color:#ececec}
+h3{margin:0 0 12px}
+canvas{display:block;width:100%;border-radius:8px;background:#000}
+pre{margin:12px 0;padding:12px;border-radius:8px;background:#202124;font:14px/1.5 monospace;white-space:pre-wrap}
+label{display:block;margin-top:12px;font-size:14px;color:#a3a4a8}
+input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;font-size:18px;border:1px solid #3a3b3e;border-radius:8px;background:#18191b;color:#ececec}
+button{width:100%;height:52px;margin-top:12px;font-size:18px;border:0;border-radius:8px;background:#2a2b2e;color:#ececec}
+.utama{background:#f2b705;color:#16140c}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+p{font-size:13px;color:#a3a4a8}
+</style>
+</head>
+<body>
+<h3>LaperMen · Kamera Api</h3>
+<canvas id="cv" width="160" height="120"></canvas>
+<video id="vid" playsinline muted hidden></video>
+<pre id="st">Kamera mati
+MQTT: menyambung...</pre>
+<button class="utama" onclick="kamera()">KAMERA NYALA / MATI</button>
+<button onclick="balikKamera()">GANTI KAMERA DEPAN / BELAKANG</button>
+<label>Batas luas api (% layar)<input id="lmin" type="number" step="0.1" value="0.5"></label>
+<label>Topik MQTT<input id="topik" value="PutriTanjung/LaperMen"></label>
+<div class="dua"><button onclick="kirim('ON')">Tes kirim ON</button><button onclick="kirim('OFF')">Tes kirim OFF</button></div>
+<p>Robot harus tersambung ke BACKBURNER (tekan Hubungkan di web robot) dan status MQTT di robot "siap". Area yang dianggap api ditandai ungu.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+
+// ===== MQTT lewat WebSocket (broker sama dengan robot) =====
+let mqttOK = false, terakhir = '-';
+const klien = mqtt.connect('wss://broker.hivemq.com:8884/mqtt', {
+  clientId: 'lapermen-web-' + Math.random().toString(16).slice(2, 10),
+  reconnectPeriod: 2000
+});
+klien.on('connect', () => { mqttOK = true; tampil(); });
+klien.on('close', () => { mqttOK = false; tampil(); });
+
+function kirim(pesan) {
+  if (!mqttOK) { terakhir = pesan + ' (gagal, MQTT belum tersambung)'; tampil(); return; }
+  klien.publish($('topik').value.trim(), pesan, { qos: 1, retain: false });
+  terakhir = pesan;
+  tampil();
+}
+
+// ===== kamera + deteksi api (sama dengan deteksi_api.py) =====
+let kam = null, kTimer = 0, kAda = false, kHit = 0, luas = 0, hadap = 'environment';
+
+function kamera() {
+  if (kam) { matikan(); return; }
+  if (!navigator.mediaDevices) { $('st').textContent = 'Browser ini tidak mendukung kamera'; return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: hadap, width: 320, height: 240 }, audio: false })
+    .then(st => {
+      kam = st;
+      const v = $('vid');
+      v.srcObject = st;
+      v.play();
+      kTimer = setInterval(cekApi, 100);
+    })
+    .catch(e => { $('st').textContent = 'Gagal membuka kamera: ' + e.name; });
+}
+
+function matikan() {
+  kam.getTracks().forEach(t => t.stop());
+  kam = null;
+  clearInterval(kTimer);
+  if (kAda) kirim('OFF');
+  kAda = false; kHit = 0; luas = 0;
+  tampil();
+}
+
+function balikKamera() {
+  hadap = hadap === 'environment' ? 'user' : 'environment';
+  if (kam) { matikan(); kamera(); }
+}
+
+function cekApi() {
+  const v = $('vid');
+  if (v.readyState < 2) return;
+  const c = $('cv'), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(v, 0, 0, 160, 120);
+  const im = x.getImageData(0, 0, 160, 120), d = im.data;
+  let n = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const mx = Math.max(r, g, b), df = mx - Math.min(r, g, b);
+    if (mx < 200 || df === 0 || df * 255 < 80 * mx) continue;   // V >= 200, S >= 80
+    let h = mx === r ? (g - b) / df * 60 : mx === g ? (2 + (b - r) / df) * 60 : (4 + (r - g) / df) * 60;
+    if (h < 0) h += 360;
+    if (h <= 70) { n++; d[i] = 200; d[i + 1] = 0; d[i + 2] = 255; } // H 0-35 di OpenCV
+  }
+  x.putImageData(im, 0, 0);
+
+  luas = n / 192;                                  // persen dari 160 x 120 piksel
+  const ada = luas >= +$('lmin').value;
+  if (ada === kAda) kHit = 0;
+  else if (++kHit >= 5) {                          // harus sama 5 frame berturut-turut
+    kAda = ada;
+    kHit = 0;
+    kirim(ada ? 'ON' : 'OFF');
+  }
+  tampil();
+}
+
+function tampil() {
+  const k = kam ? (kAda ? 'API TERDETEKSI' : 'Aman') + '  (luas ' + luas.toFixed(2) + '%)' : 'Kamera mati';
+  $('st').textContent = k + '\nMQTT: ' + (mqttOK ? 'tersambung' : 'menyambung...') + '\nTerakhir dikirim: ' + terakhir;
+}
+tampil();
+</script>
+</body>
+</html>
