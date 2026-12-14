@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis SukaJalan · Kursi Roda Pembaca Jalan</title>
+<meta name="description" content="Kuis pilihan ganda untuk belajar projek SukaJalan, kursi roda pintar IoT dan Machine Learning, Kelompok 2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56C12 42 5 30 8 20 11 10 24 7 32 17 40 7 53 10 56 20 59 30 52 42 32 56Z' fill='%230b8a92'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f6f6; --surface: #fff; --ink: #0a2e36; --ink2: #3d6670; --muted: #5b7c84;
+    --line: rgba(10,46,54,.10); --teal: #0b8a92; --teal-ink: #086d74; --deep: #0a5c63;
+    --ok: #107441; --ok-bg: #e7f4ec; --bad: #b42323; --bad-bg: #fbeaea;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Alexandria', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 28px; height: 28px; }
+  .brand span { color: var(--teal); }
+  .meta { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.4; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  h1 { font-size: 26px; font-weight: 600; line-height: 1.25; }
+  .lead { color: var(--ink2); font-size: 15px; line-height: 1.6; margin-top: 8px; }
+
+  /* garis jalan: rata, bergelombang, berlubang */
+  .road { display: block; width: 100%; height: 18px; margin: 20px 0 4px; }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .topics span { font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: var(--bg); }
+
+  .actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { border: 0; border-radius: 10px; padding: 12px 20px; font-weight: 500; font-size: 15px; transition: background-color .15s var(--ease), transform .1s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .btn.primary { background: var(--deep); color: #fff; }
+  .btn.primary:hover { background: #084b51; }
+  .btn.ghost { background: transparent; color: var(--teal-ink); padding-left: 4px; padding-right: 4px; }
+  .btn.ghost:hover { color: var(--deep); }
+
+  /* progres */
+  .bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .track { flex: 1; height: 6px; background: #dce8e8; border-radius: 3px; overflow: hidden; }
+  .fill { height: 100%; background: var(--teal); border-radius: 3px; transition: width .3s var(--ease); }
+  .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .score { font-size: 13px; color: var(--ink2); white-space: nowrap; }
+
+  .topic { font-size: 12px; color: var(--teal-ink); font-weight: 500; }
+  .q { font-size: 19px; font-weight: 500; line-height: 1.45; margin-top: 6px; }
+
+  .opts { display: grid; gap: 10px; margin-top: 20px; }
+  .opt { text-align: left; background: var(--surface); border: 1px solid #cfe0e0; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.45; display: flex; gap: 12px; align-items: flex-start; transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+  .opt:hover:not(:disabled) { background: #f4fafa; border-color: var(--teal); }
+  .opt:disabled { cursor: default; }
+  .key { flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1px solid #cfe0e0; font-size: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .opt.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt.correct .key { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+  .opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .55; }
+
+  .feedback { margin-top: 16px; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; color: var(--ink2); background: var(--bg); border-left: 3px solid var(--teal); opacity: 0; transform: translateY(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .feedback.show { opacity: 1; transform: none; }
+  .feedback b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+  .feedback.ok { border-left-color: var(--ok); }
+  .feedback.ok b { color: var(--ok); }
+  .feedback.bad { border-left-color: var(--bad); }
+  .feedback.bad b { color: var(--bad); }
+
+  .next { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+  /* hasil */
+  .result-num { font-size: 56px; font-weight: 600; line-height: 1; color: var(--deep); margin-top: 8px; }
+  .result-num small { font-size: 22px; color: var(--muted); font-weight: 500; }
+  .review { margin-top: 24px; display: grid; gap: 10px; }
+  .rv { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .rv .rq { color: var(--ink); font-weight: 500; }
+  .rv .ra { color: var(--ink2); margin-top: 4px; }
+  .rv .ra em { font-style: normal; color: var(--ok); font-weight: 500; }
+  .rv .mark { font-size: 12px; font-weight: 600; }
+  .rv.ok .mark { color: var(--ok); }
+  .rv.bad .mark { color: var(--bad); }
+
+  footer { margin-top: 24px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+  footer a { color: var(--teal-ink); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 480px) { .card { padding: 20px 16px; } h1 { font-size: 22px; } .q { font-size: 17px; } .hint { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://randkurn.xyz/nfs">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C12 42 5 30 8 20 11 10 24 7 32 17 40 7 53 10 56 20 59 30 52 42 32 56Z" fill="#0b8a92"/><circle cx="32" cy="31" r="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="31" r="3" fill="#fff"/><path d="M32 31v-7M32 31l6 3.5M32 31l-6 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><span>Suka</span>Jalan</div>
+    </a>
+    <div class="meta">Kelompok 2<br>IoT dan Machine Learning</div>
+  </header>
+
+  <main id="app" class="card" aria-live="polite"></main>
+
+  <footer>Kuis belajar projek SukaJalan · <a href="https://randkurn.xyz/nfs">Buka website SukaJalan</a></footer>
+</div>
+
+<script>
+// Kunci jawaban selalu opsi pertama (a: 0); urutan opsi diacak saat tampil.
+const BANK = [
+  { t: 'Gambaran umum', q: 'Apa tugas utama SukaJalan?',
+    o: ['Mengenali kondisi jalan lalu mengatur batas kecepatan kursi roda', 'Mengukur detak jantung pengguna kursi roda', 'Mencari rute tercepat ke tujuan', 'Mengisi baterai kursi lewat panel surya'],
+    e: 'Sensor di bawah kursi membaca getaran dan jarak ke jalan, lalu AI di ESP32-S3 menurunkan batas kecepatan saat jalannya rusak.' },
+  { t: 'Gambaran umum', q: 'Tiga kelas kondisi jalan yang dikenali model adalah...',
+    o: ['Normal, bergelombang, berlubang', 'Kering, basah, licin', 'Datar, menanjak, menurun', 'Aspal, paving, tanah'],
+    e: 'Model membedakan jalan normal, bergelombang, dan berlubang. Tiap kelas punya batas kecepatan sendiri.' },
+  { t: 'Kecepatan', q: 'Saat jalan terbaca berlubang, batas PWM maksimal kursi turun ke berapa?',
+    o: ['90', '130', '185', '255'],
+    e: 'Normal 185, bergelombang 130, berlubang 90. Batas paling atas dikunci di 185, bukan 255, supaya kursi tetap terkendali.' },
+  { t: 'Dataset', q: 'Kenapa data direkam di PWM 105, 135, dan 165?',
+    o: ['105 torsi minimum agar tidak macet, 165 menyisakan margin 20 di bawah 185, 135 titik tengah sehingga tiap level naik +30', 'Angkanya dipilih acak saat pengujian', 'Itu sepertiga, setengah, dan dua pertiga dari 255', 'Mengikuti kecepatan jalan kaki orang dewasa'],
+    e: 'Ketiganya dari kalibrasi rentang kerja motor. Jarak yang seragam (+30) membantu model memisahkan getaran karena kecepatan dari getaran karena jalan rusak.' },
+  { t: 'Dataset', q: 'Berapa jumlah data bersih yang dipakai untuk melatih dan menguji model?',
+    o: ['4.176 baris dari 9 file CSV', '1.000 baris dari 3 file CSV', '840 baris dari 1 file CSV', '20.000 baris dari 30 file CSV'],
+    e: '9 file = 3 jenis jalan × 3 kecepatan. Setelah dibersihkan totalnya 4.176 baris.' },
+  { t: 'Dataset', q: 'Bagaimana data latih dikumpulkan?',
+    o: ['Lewat tombol rekam di website, disimpan ke Firebase, diunduh sebagai CSV, lalu dilatih di Google Colab', 'Diunduh dari dataset publik di internet', 'Dibuat manual di Excel', 'Direkam kamera lalu diberi label otomatis'],
+    e: 'Tim merekam sendiri data sensor saat kursi melewati tiap jenis jalan.' },
+  { t: 'Machine learning', q: 'Jenis machine learning yang dipakai SukaJalan adalah...',
+    o: ['Supervised learning', 'Unsupervised clustering', 'Reinforcement learning', 'Generative AI'],
+    e: 'Setiap data rekaman diberi label kondisi jalan, lalu model belajar memetakan fitur ke label itu.' },
+  { t: 'Fitur', q: 'Berapa fitur yang masuk ke model?',
+    o: ['5 fitur', '8 fitur', '20 fitur', '3 fitur'],
+    e: 'CSV punya 20 kolom dan ada 8 data mentah sensor. Dari 10 sampel terakhir dihitung 5 fitur yang masuk ke model.' },
+  { t: 'Fitur', q: 'Apa gunanya fitur acc_std_per_speed?',
+    o: ['Membagi getaran dengan kecepatan roda, supaya getaran karena kecepatan tidak dikira jalan rusak', 'Mengukur jarak sensor ke tanah', 'Menghitung kemiringan kursi', 'Mencatat waktu rekaman'],
+    e: 'Makin cepat kursi, makin besar getarannya. Fitur ini menormalkan efek kecepatan.' },
+  { t: 'Fitur', q: 'Fitur tof_std_max mengukur apa?',
+    o: ['Gejolak jarak terbesar ke permukaan jalan, dari sensor kiri atau kanan', 'Kecepatan roda paling tinggi', 'Suhu motor tertinggi', 'Sudut kemiringan maksimal'],
+    e: 'Dua sensor VL53L0X mengukur jarak ke jalan. Lubang atau gundukan membuat jaraknya bergejolak.' },
+  { t: 'Data', q: 'Kenapa memakai SMOTE?',
+    o: ['Jumlah data tiap kelas tidak seimbang, jadi dibuat data sintetis yang mirip agar seimbang', 'Supaya ESP32-S3 lebih cepat', 'Untuk menghapus data yang rusak', 'Untuk mengubah satuan sensor'],
+    e: 'SMOTE membuat data baru yang karakteristiknya mirip data asli, sampai perbandingan kelasnya 1:1:1.' },
+  { t: 'Data', q: 'SMOTE diterapkan ke bagian data yang mana?',
+    o: ['Hanya data latih', 'Semua data', 'Hanya data uji', 'Data latih dan data uji'],
+    e: 'Data latih naik dari 2.411 ke 2.829. Data validasi dan uji tetap asli supaya skor ujinya jujur.' },
+  { t: 'Data', q: 'Bagaimana data dibagi menjadi latih, validasi, dan uji?',
+    o: ['Kronologis per blok dengan jeda 10 baris, kira-kira 60/20/20', 'Diacak penuh 50/50', 'Semua dipakai untuk latih', 'Dibagi per hari perekaman'],
+    e: 'Fitur dihitung dari 10 sampel terakhir. Kalau dibagi acak, sampel yang hampir sama bisa ada di data latih dan uji sekaligus (data leakage).' },
+  { t: 'Model', q: 'Model apa yang akhirnya dipakai di kursi?',
+    o: ['Random Forest', 'K-Nearest Neighbors', 'SVM', 'Logistic Regression'],
+    e: 'Dari 8 model yang dibandingkan, Random Forest dapat F1 uji tertinggi, tidak butuh scaler, dan muat di ESP32-S3.' },
+  { t: 'Model', q: 'Random Forest di SukaJalan terdiri dari...',
+    o: ['30 pohon dengan kedalaman maksimal 6', '25 pohon dengan kedalaman maksimal 10', '100 pohon tanpa batas kedalaman', '1 pohon keputusan'],
+    e: 'Ukuran itu kompromi antara akurasi dan memori. Hasilnya model 56,4 KB.' },
+  { t: 'Model', q: 'Berapa ukuran model yang ditanam di ESP32-S3?',
+    o: ['56,4 KB', '5,6 MB', '564 KB', '5,64 GB'],
+    e: 'Lebih kecil dari satu foto di HP. Satu prediksi selesai di bawah 0,05 milidetik.' },
+  { t: 'Evaluasi', q: 'Kenapa evaluasi memakai F1-score, bukan akurasi saja?',
+    o: ['F1 menggabungkan precision dan recall, jadi lebih adil saat kelas tidak seimbang', 'F1 paling cepat dihitung', 'F1 selalu lebih tinggi dari akurasi', 'F1 hanya mengukur kelas normal'],
+    e: 'Akurasi bisa tinggi walau satu kelas sering salah. F1 menangkap kesalahan itu.' },
+  { t: 'Evaluasi', q: 'Uji LOPO (leave-one-PWM-out) mengukur apa?',
+    o: ['Akurasi di kecepatan yang tidak ikut dilatih', 'Akurasi saat WiFi putus', 'Akurasi di lokasi lain', 'Skor di data latih'],
+    e: 'Model dilatih di dua kecepatan dan diuji di kecepatan ketiga. Hasilnya F1 0,9651.' },
+  { t: 'Evaluasi', q: 'Kesalahan paling sering di confusion matrix adalah...',
+    o: ['Jalan berlubang terbaca bergelombang', 'Jalan bergelombang terbaca normal', 'Jalan berlubang terbaca normal', 'Jalan normal terbaca bergelombang'],
+    e: '10 dari 840 data. Tidak ada jalan rusak yang terbaca normal, jadi saat salah pun kursi tetap melambat.' },
+  { t: 'Edge AI', q: 'Apa maksud model SukaJalan bersifat edge?',
+    o: ['Model berjalan langsung di ESP32-S3, bukan di server', 'Model berjalan di server cloud', 'Model berjalan di HP pengguna', 'Model berjalan di Firebase'],
+    e: 'Responsnya cepat dan kursi tetap melambat walaupun WiFi putus.' },
+  { t: 'Pengaman', q: 'Apa yang terjadi kalau keyakinan AI di bawah 60%?',
+    o: ['Batas kecepatan tidak diubah', 'Kursi langsung berhenti', 'Website mengirim notifikasi', 'Model dilatih ulang'],
+    e: 'Prediksi yang ragu diabaikan supaya kursi tidak berubah kecepatan karena tebakan lemah.' },
+  { t: 'Pengaman', q: 'Berapa tebakan berturut-turut yang dibutuhkan sebelum batas kecepatan turun?',
+    o: ['4 tebakan (±0,4 detik), dan naik lagi setelah 15 tebakan normal', '1 tebakan', '10 tebakan', '100 tebakan'],
+    e: 'Ini disebut histeresis. Kursi tidak gampang kaget oleh satu tebakan yang meleset.' },
+  { t: 'Perangkat keras', q: 'Apa tugas Arduino UNO di SukaJalan?',
+    o: ['Membaca sensor lalu mengirim datanya ke ESP32-S3 lewat Serial, 10 kali per detik', 'Menjalankan model AI', 'Menampilkan website', 'Menjadi remote pengguna'],
+    e: 'Pembagian tugas: UNO membaca sensor, ESP32-S3 berpikir dan menggerakkan roda, ESP32-C3 jadi remote.' },
+  { t: 'Perangkat keras', q: 'Sensor jarak yang dipasang di bawah kursi adalah...',
+    o: ['VL53L0X (2 buah, kiri dan kanan)', 'HC-SR04', 'DHT11', 'LDR'],
+    e: 'VL53L0X mengukur jarak memakai laser time-of-flight.' },
+  { t: 'Perangkat keras', q: 'MPU6050 dipakai untuk mengukur...',
+    o: ['Getaran 3 sumbu dan kemiringan kursi', 'Suhu dan kelembapan', 'Jarak ke tanah', 'Arus baterai'],
+    e: 'Data akselerasi dan sudut pitch serta roll dari MPU6050 diolah jadi fitur getaran dan kemiringan.' },
+  { t: 'Perangkat keras', q: 'Komponen apa yang menggerakkan kedua dinamo?',
+    o: ['Driver motor TB6612FNG', 'Relay 4 channel', 'Motor servo', 'Transistor tunggal'],
+    e: 'TB6612FNG mengatur kecepatan lewat PWM dan bisa mengunci dinamo saat rem.' },
+  { t: 'Perangkat keras', q: 'Apa yang terjadi saat tombol rem merah ditekan?',
+    o: ['Kedua dinamo langsung dikunci', 'Kecepatan turun ke PWM 90', 'Baterai diputus', 'Kursi mundur perlahan'],
+    e: 'Tombol rem ada di remote dan di website.' },
+  { t: 'Komunikasi', q: 'Remote berkomunikasi dengan kursi memakai...',
+    o: ['ESP-NOW', 'Bluetooth', 'MQTT', 'Kabel Serial'],
+    e: 'ESP-NOW menghubungkan dua ESP langsung tanpa router, dengan latensi di bawah 5 ms.' },
+  { t: 'Komunikasi', q: 'Dengan apa ESP-NOW mengenali pasangan ESP-nya?',
+    o: ['MAC address', 'Alamat IP', 'Nomor HP', 'Nama WiFi'],
+    e: 'ESP-NOW bekerja di lapisan WiFi tanpa IP. MAC tiap ESP bisa dilihat di Serial Monitor lalu dimasukkan ke kode pasangannya.' },
+  { t: 'Komunikasi', q: 'Kenapa kode remote tetap mencantumkan nama WiFi?',
+    o: ['Supaya remote memakai channel WiFi yang sama dengan ESP32-S3 yang tersambung ke router', 'Supaya remote bisa membuka website', 'Supaya remote bisa upload ke Firebase', 'Supaya remote bisa diisi daya'],
+    e: 'ESP-NOW hanya bisa jalan kalau kedua ESP ada di channel yang sama.' },
+  { t: 'Komunikasi', q: 'Kalau remote dan website memberi perintah bersamaan, mana yang dituruti?',
+    o: ['Remote, selama 1,5 detik setelah terakhir dipakai', 'Website', 'Perintah keduanya digabung', 'Kursi berhenti'],
+    e: 'Pengguna di kursi selalu didahulukan.' },
+  { t: 'Cloud', q: 'Ke mana ESP32-S3 mengirim status kursi tiap 1 detik?',
+    o: ['Firebase Realtime Database', 'Google Sheets', 'Email', 'Kartu SD'],
+    e: 'Website membaca status dari Firebase, jadi datanya masuk ke Firebase dulu baru tampil di website.' },
+  { t: 'Cloud', q: 'Perintah dari website dikirim ke kursi lewat...',
+    o: ['Broker MQTT EMQX', 'Firebase', 'ESP-NOW', 'SMS'],
+    e: 'MQTT ringan dan cepat untuk perintah. Firebase dipakai untuk status dan rekaman data.' },
+  { t: 'Website', q: 'Website SukaJalan di-hosting di mana?',
+    o: ['GitHub Pages', 'Server kampus', 'Google Drive', 'Laptop salah satu anggota'],
+    e: 'Websitenya dibuat dengan React dan TypeScript, di-build dengan Node.js, lalu di-hosting di GitHub Pages.' },
+  { t: 'Website', q: 'Halaman website mana yang menampilkan confusion matrix dan perbandingan model?',
+    o: ['Evaluasi ML', 'Kendali', 'Histori', 'Pengaturan'],
+    e: 'Dashboard untuk kondisi jalan, Kendali untuk menggerakkan kursi, Evaluasi ML untuk performa model, Histori untuk prediksi per tanggal.' },
+];
+
+const PER_ROUND = 10;
+const LETTERS = ['A', 'B', 'C', 'D'];
+const app = document.getElementById('app');
+const ROAD = '<svg class="road" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 H196" stroke="#107441"/><path d="M204 9 Q216.5 1 229 9 T254 9 T279 9 T304 9 T329 9 T354 9 T379 9 T396 9" stroke="#a87b00"/><path d="M404 9 H470 Q476 9 478 16 H512 Q514 9 520 9 H598" stroke="#c62828"/></g></svg>';
+let round = [], i = 0, score = 0, answered = false, log = [];
+
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function home() {
+  const topics = [...new Set(BANK.map((b) => b.t))];
+  app.innerHTML = `
+    <h1>Kuis SukaJalan</h1>
+    <p class="lead">Belajar cara kerja kursi roda pembaca jalan: sensor, dataset, model AI, sampai website. Tiap ronde berisi ${PER_ROUND} soal acak dari ${BANK.length} soal, dan jawaban benarnya muncul setelah kamu memilih.</p>
+    ${ROAD}
+    <div class="topics">${topics.map((t) => `<span>${t}</span>`).join('')}</div>
+    <div class="actions">
+      <button class="btn primary" id="start">Mulai kuis</button>
+      <button class="btn ghost" id="all">Kerjakan semua ${BANK.length} soal</button>
+    </div>`;
+  document.getElementById('start').onclick = () => start(PER_ROUND);
+  document.getElementById('all').onclick = () => start(BANK.length);
+  document.getElementById('start').focus();
+}
+
+function start(n) {
+  round = shuffle(BANK).slice(0, n).map((b) => {
+    const order = shuffle(b.o.map((text, idx) => ({ text, ok: idx === 0 })));
+    return { ...b, order };
+  });
+  i = 0; score = 0; log = [];
+  show();
+}
+
+function show() {
+  answered = false;
+  const it = round[i];
+  app.innerHTML = `
+    <div class="bar">
+      <span class="count">Soal ${i + 1} / ${round.length}</span>
+      <div class="track"><div class="fill" style="width:${(i / round.length) * 100}%"></div></div>
+      <span class="score">Benar ${score}</span>
+    </div>
+    <div class="topic">${it.t}</div>
+    <div class="q">${esc(it.q)}</div>
+    <div class="opts">${it.order.map((o, k) => `<button class="opt" data-k="${k}"><span class="key">${LETTERS[k]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+    <div id="fb"></div>
+    <p class="hint">Bisa juga pakai tombol A, B, C, D atau 1 sampai 4 di keyboard.</p>`;
+  app.querySelectorAll('.opt').forEach((b) => (b.onclick = () => pick(+b.dataset.k)));
+}
+
+function pick(k) {
+  if (answered) return;
+  answered = true;
+  const it = round[i];
+  const ok = it.order[k].ok;
+  if (ok) score++;
+  log.push({ q: it.q, ok, right: it.order.find((o) => o.ok).text });
+  app.querySelectorAll('.opt').forEach((b, idx) => {
+    b.disabled = true;
+    if (it.order[idx].ok) b.classList.add('correct');
+    else if (idx === k) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  app.querySelector('.score').textContent = `Benar ${score}`;
+  app.querySelector('.fill').style.width = `${((i + 1) / round.length) * 100}%`;
+  const last = i === round.length - 1;
+  document.getElementById('fb').innerHTML = `
+    <div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Benar' : 'Belum tepat'}</b>${ok ? '' : `Jawaban yang benar: ${esc(it.order.find((o) => o.ok).text)}.<br>`}${esc(it.e)}</div>
+    <div class="next"><button class="btn primary" id="nx">${last ? 'Lihat hasil' : 'Soal berikutnya'}</button></div>`;
+  requestAnimationFrame(() => app.querySelector('.feedback')?.classList.add('show'));
+  const nx = document.getElementById('nx');
+  nx.onclick = () => { if (last) result(); else { i++; show(); } };
+  nx.focus({ preventScroll: true });
+}
+
+function result() {
+  const n = round.length;
+  const pct = Math.round((score / n) * 100);
+  const note = pct === 100 ? 'Semua benar. Kamu siap menjelaskan SukaJalan.' : pct >= 70 ? 'Sudah paham sebagian besar. Cek lagi soal yang salah di bawah.' : 'Masih ada yang perlu dipelajari. Baca penjelasan soal yang salah, lalu coba ronde baru.';
+  app.innerHTML = `
+    <div class="topic">Hasil</div>
+    <div class="result-num">${score}<small> / ${n}</small></div>
+    <p class="lead">${note}</p>
+    ${ROAD}
+    <div class="actions">
+      <button class="btn primary" id="again">Ronde baru</button>
+      <button class="btn ghost" id="home">Kembali ke awal</button>
+    </div>
+    <div class="review">${log.map((l, k) => `
+      <div class="rv ${l.ok ? 'ok' : 'bad'}">
+        <div class="mark">${k + 1}. ${l.ok ? 'Benar' : 'Salah'}</div>
+        <div class="rq">${esc(l.q)}</div>
+        ${l.ok ? '' : `<div class="ra">Jawaban: <em>${esc(l.right)}</em></div>`}
+      </div>`).join('')}</div>`;
+  document.getElementById('again').onclick = () => start(n);
+  document.getElementById('home').onclick = home;
+  document.getElementById('again').focus();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = 'abcd'.indexOf(e.key.toLowerCase());
+  const n = '1234'.indexOf(e.key);
+  const idx = k >= 0 ? k : n;
+  if (idx >= 0 && !answered && app.querySelector('.opt')) { e.preventDefault(); pick(idx); }
+});
+
+home();
+</script>
+</body>
+</html>
