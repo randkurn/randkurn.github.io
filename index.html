@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#16112f">
+<meta name="theme-color" content="#111113">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Randy Kurniawan · AI &amp; Game Development</title>
 <meta name="description" content="Mechatronics and AI engineering student at Universitas Pendidikan Indonesia. Sensor systems, web apps, and design. Second runner-up, COMPSPHERE 12 International Web3 Hackathon.">
@@ -20,8 +20,8 @@
 </script>
 <style>
 :root{
-  --paper:#16112f; --card:#1f1842; --ink:#f1eeff; --ink-2:#b8b0e0; --ink-3:#857db3;
-  --line:rgba(241,238,255,.09); --line-2:rgba(241,238,255,.2); --accent:#cdf94f; --accent-ink:#cdf94f; --dark:#100c26;
+  --paper:#111113; --card:#19191c; --ink:#f2f2ef; --ink-2:#a9a9a5; --ink-3:#73736f;
+  --line:rgba(242,242,239,.08); --line-2:rgba(242,242,239,.18); --accent:#cdf94f; --accent-ink:#cdf94f; --dark:#0c0c0e;
   --radius:14px; --max:1120px;
   --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
 }
@@ -35,7 +35,7 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--f-head);line-height:1.1;letter-spacing:-.02em}
 
 /* nav */
-header.nav{position:sticky;top:0;z-index:20;background:rgba(22,17,47,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(17,17,19,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:var(--f-mono);font-weight:500;text-decoration:none;font-size:15px}
 .logo b{color:var(--accent)}
@@ -126,10 +126,10 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;background:var(--card);cursor:zoom-in;position:relative}
 .gallery img{width:100%;height:auto;transition:transform .3s}
 .gallery figure:hover img{transform:scale(1.03)}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(16,12,38,.85));color:var(--ink);font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(12,12,14,.85));color:var(--ink);font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
 .gallery figure:hover figcaption{opacity:1}
 .gallery figure.hide{display:none}
-.lightbox{position:fixed;inset:0;background:rgba(16,12,38,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;background:rgba(12,12,14,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
 .lightbox.open{display:flex}
 .lightbox img{max-height:88vh;max-width:92vw;border-radius:8px}
 
@@ -214,10 +214,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 ::selection{background:var(--accent);color:var(--paper)}
 .hero{position:relative}
 .hero h1.me,.typeline{max-width:640px}
-.hero-3d{position:absolute;right:-24px;top:32px;width:400px;pointer-events:none;filter:drop-shadow(0 24px 32px rgba(8,4,24,.55))}
-.featured .render{position:absolute;right:-20px;bottom:-28px;width:68%;filter:drop-shadow(0 20px 28px rgba(8,4,24,.6))}
+.hero-3d{position:absolute;right:0;top:72px;width:460px;pointer-events:none;filter:drop-shadow(0 24px 32px rgba(0,0,0,.5))}
+.featured .render{position:absolute;right:-20px;bottom:-28px;width:68%;filter:drop-shadow(0 20px 28px rgba(0,0,0,.5))}
 .proj .shot.render{object-fit:contain;background:var(--dark);padding:8px}
-@media (max-width:1100px){.hero-3d{width:320px;right:-16px}}
+@media (max-width:1180px){.hero-3d{display:none}}
 .facts{position:relative;z-index:1}
 @media (max-width:900px){.hero-3d{display:none}.featured .render{position:static;width:100%;margin-top:8px}}
 </style>
@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main id="top">
 <div class="wrap hero">
-  <img class="hero-3d" src="assets/img/3d/code.webp" alt="" width="960" height="720">
+  <img class="hero-3d" src="assets/img/3d/code.webp" alt="" width="1000" height="625">
   <span class="status mono"><i class="dot"></i><span data-i18n="status">Open to internships</span></span>
   <h1 class="me">Muhammad Randy Kurniawan</h1>
   <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">2D games in Java</span><span class="caret" aria-hidden="true"></span></p>
