@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#16112f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Randy Kurniawan · AI &amp; Game Development</title>
 <meta name="description" content="Mechatronics and AI engineering student at Universitas Pendidikan Indonesia. Sensor systems, web apps, and design. Second runner-up, COMPSPHERE 12 International Web3 Hackathon.">
@@ -19,8 +20,8 @@
 </script>
 <style>
 :root{
-  --paper:#f6f5f1; --card:#ffffff; --ink:#15151a; --ink-2:#4a4a55; --ink-3:#8a8a95;
-  --line:#e3e1da; --accent:#ff5a1f; --accent-ink:#c2410c; --dark:#15151a;
+  --paper:#16112f; --card:#1f1842; --ink:#f1eeff; --ink-2:#b8b0e0; --ink-3:#857db3;
+  --line:rgba(241,238,255,.09); --line-2:rgba(241,238,255,.2); --accent:#cdf94f; --accent-ink:#cdf94f; --dark:#100c26;
   --radius:14px; --max:1120px;
   --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
 }
@@ -34,27 +35,28 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--f-head);line-height:1.1;letter-spacing:-.02em}
 
 /* nav */
-header.nav{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(22,17,47,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:var(--f-mono);font-weight:500;text-decoration:none;font-size:15px}
 .logo b{color:var(--accent)}
 .nav ul{display:flex;gap:28px;list-style:none}
 .nav ul a{text-decoration:none;font-size:14px;color:var(--ink-2)}
 .nav ul a:hover{color:var(--ink)}
-.nav .cta{padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.nav .cta{padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px;font-weight:500}
+.menu-btn{display:none;background:none;color:var(--ink);border:1px solid var(--line-2);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 
 /* hero */
 .hero{padding-top:88px;padding-bottom:64px}
 .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2)}
-.dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .hero h1{font-size:clamp(40px,6.4vw,76px);margin:24px 0 20px;max-width:900px}
 .hero h1 span{color:var(--ink-3)}
 .hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:640px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line-2);color:var(--ink);transition:transform .15s,background-color .15s,border-color .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--ink);color:#fff}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-2)}
 .btn.ghost{background:transparent}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
 .facts div{background:var(--card);padding:20px}
@@ -69,20 +71,17 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .kicker{color:var(--accent-ink);display:block;margin-bottom:10px}
 
 /* featured */
-.featured{display:grid;grid-template-columns:1.2fr 1fr;background:var(--dark);color:#f1f1f3;border-radius:20px;overflow:hidden}
+.featured{display:grid;grid-template-columns:1.2fr 1fr;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .featured .body{padding:40px}
-.featured .badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 10px;border-radius:6px}
+.featured .badge{display:inline-block;background:var(--accent);color:var(--paper);padding:5px 10px;border-radius:6px}
 .featured h3{font-size:clamp(30px,3.4vw,42px);margin:18px 0 14px}
-.featured p{color:#b9b9c3;max-width:520px}
+.featured p{color:var(--ink-2);max-width:520px}
 .featured .tags{margin-top:20px}
-.featured .tags span{border-color:#3a3a44;color:#c9c9d1}
+.featured .tags span{border-color:var(--line-2);color:var(--ink-2)}
 .featured .links{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.featured .btn{border-color:#f1f1f3;color:#f1f1f3}
-.featured .btn.primary{background:var(--accent);border-color:var(--accent)}
-.featured .visual{position:relative;background:radial-gradient(120% 90% at 80% 10%,#ff5a1f 0%,#7c3aed 45%,#15151a 80%);min-height:320px;display:flex;align-items:flex-end;padding:32px}
-.chain{display:flex;gap:10px;align-items:center}
-.chain i{display:block;width:54px;height:54px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);position:relative}
-.chain i+i::before{content:"";position:absolute;left:-12px;top:50%;width:10px;height:1.5px;background:rgba(255,255,255,.7)}
+.featured .btn{border-color:var(--line-2);color:var(--ink)}
+.featured .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.featured .visual{position:relative;background:var(--dark);min-height:320px;overflow:hidden;display:flex;align-items:flex-end;padding:32px}
 
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:var(--f-mono);font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink-2)}
@@ -90,10 +89,10 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 /* project grid */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .filters button{font:500 13px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
-.proj:hover{border-color:var(--ink);transform:translateY(-2px)}
+.proj:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .proj .top{display:flex;justify-content:space-between;color:var(--ink-3)}
 .proj h3{font-size:19px;letter-spacing:-.01em}
 .proj p{color:var(--ink-2);font-size:14.5px;flex:1}
@@ -124,13 +123,13 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 
 /* design gallery */
 .gallery{columns:4 220px;column-gap:14px}
-.gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;background:#111;cursor:zoom-in;position:relative}
+.gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;background:var(--card);cursor:zoom-in;position:relative}
 .gallery img{width:100%;height:auto;transition:transform .3s}
 .gallery figure:hover img{transform:scale(1.03)}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(16,12,38,.85));color:var(--ink);font-family:var(--f-mono);font-size:11.5px;opacity:0;transition:opacity .2s}
 .gallery figure:hover figcaption{opacity:1}
 .gallery figure.hide{display:none}
-.lightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;background:rgba(16,12,38,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:32px;cursor:zoom-out}
 .lightbox.open{display:flex}
 .lightbox img{max-height:88vh;max-width:92vw;border-radius:8px}
 
@@ -146,11 +145,11 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .cert .mono{color:var(--ink-3);white-space:nowrap}
 
 /* contact */
-.contact{background:var(--dark);color:#f1f1f3;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.contact{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
 .contact h2{font-size:clamp(32px,4.4vw,52px)}
-.contact p{color:#b9b9c3;margin-top:14px;max-width:480px}
+.contact p{color:var(--ink-2);margin-top:14px;max-width:480px}
 .contact ul{list-style:none;display:grid;gap:10px}
-.contact a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2e2e36;text-decoration:none}
+.contact a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .contact a:hover{color:var(--accent)}
 footer{padding:40px 0;color:var(--ink-3)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -181,13 +180,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .nav-right{display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .lang button{font:500 12px var(--f-mono);padding:7px 11px;border:none;background:none;color:var(--ink-3);cursor:pointer}
-.lang button.on{background:var(--ink);color:#fff}
+.lang button.on{background:var(--ink);color:var(--paper)}
 .hero h1 .me{color:var(--ink)}
-.featured p.myrole{margin-top:12px;color:#e6e6ea}
+.featured p.myrole{margin-top:12px;color:var(--ink)}
 .featured .visual{flex-direction:column;align-items:flex-start;justify-content:space-between}
-.metrics{display:grid;gap:18px;color:#fff}
+.metrics{display:grid;gap:18px;color:var(--ink);position:relative;z-index:1}
 .metrics b{display:block;font-family:var(--f-head);font-size:34px;letter-spacing:-.02em}
-.metrics span{color:rgba(255,255,255,.75)}
+.metrics span{color:var(--ink-2)}
 .plink{color:var(--accent-ink);text-decoration:none;margin-top:2px}
 .plink:hover{text-decoration:underline}
 @media (max-width:900px){.featured .visual{min-height:auto;gap:24px}.metrics{grid-template-columns:repeat(3,1fr)}.metrics b{font-size:26px}}
@@ -211,6 +210,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .proj .shot{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:4px}
 .proj p.myrole2{color:var(--ink);font-size:14px;flex:0}
 @media (max-width:560px){.proj.wide{grid-column:auto}}
+
+::selection{background:var(--accent);color:var(--paper)}
+.hero{position:relative}
+.hero h1.me,.typeline{max-width:640px}
+.hero-3d{position:absolute;right:-24px;top:32px;width:400px;pointer-events:none;filter:drop-shadow(0 24px 32px rgba(8,4,24,.55))}
+.featured .render{position:absolute;right:-20px;bottom:-28px;width:68%;filter:drop-shadow(0 20px 28px rgba(8,4,24,.6))}
+.proj .shot.render{object-fit:contain;background:var(--dark);padding:8px}
+@media (max-width:1100px){.hero-3d{width:320px;right:-16px}}
+.facts{position:relative;z-index:1}
+@media (max-width:900px){.hero-3d{display:none}.featured .render{position:static;width:100%;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -253,12 +262,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main id="top">
 <div class="wrap hero">
+  <img class="hero-3d" src="assets/img/3d/code.webp" alt="" width="960" height="720">
   <span class="status mono"><i class="dot"></i><span data-i18n="status">Open to internships</span></span>
   <h1 class="me">Muhammad Randy Kurniawan</h1>
   <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">2D games in Java</span><span class="caret" aria-hidden="true"></span></p>
   <p class="lead" data-i18n="hero_lead">I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, Kampus Purwakarta. I connect sensors, machine learning, and web dashboards into systems people can use, and I design the campaigns that promote them.</p>
   <div class="actions">
-    <a class="btn primary" href="assets/CV_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="btn_cv">Download CV</span></a>
+    <a class="btn primary" href="assets/cv/CV-General_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="btn_cv">Download CV</span></a>
     <a class="btn ghost" href="https://github.com/randkurn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
     <a class="btn ghost icon-only" href="mailto:randy@upi.edu" aria-label="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a>
@@ -297,7 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <div><b>27</b><span data-i18n="m_regions">regions mapped</span></div>
           <div><b>18</b><span data-i18n="m_tests">contract tests passing</span></div>
         </div>
-        <div class="chain"><i></i><i></i><i></i><i></i></div>
+        <img class="render" src="assets/img/3d/chain.webp" alt="" width="800" height="600" loading="lazy">
       </div>
     </article>
 
@@ -320,6 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <a class="plink mono" href="https://github.com/Aufazahron/moaq" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       </article>
       <article class="proj" data-c="hw">
+        <img class="shot render" src="assets/img/3d/wheel.webp" alt="3D illustration of a wheel" loading="lazy">
         <div class="top mono"><span>IoT × ML</span><span>2026</span></div>
         <h3>SMART-WHEEL</h3>
         <p data-i18n="p_wheel">Real-time monitoring dashboard for a mini wheelchair prototype. An ESP32 streams IMU, ToF, and seat-pressure data over MQTT or Firebase. The dashboard shows the surface type the model predicts, an obstacle radar, and a live 3D model of the chair.</p>
@@ -327,6 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <a class="plink mono" href="https://github.com/randkurn/Smart-Wheel-Project-IoT-x-ML" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       </article>
       <article class="proj" data-c="ai">
+        <img class="shot render" src="assets/img/3d/bars.webp" alt="3D illustration of a rising bar chart" loading="lazy">
         <div class="top mono"><span data-i18n="t_forecast">Forecasting</span><span>2026</span></div>
         <h3 data-i18n="p_energy_t">Building Energy Forecast</h3>
         <p data-i18n="p_energy">Hourly electricity forecast for an office building in Bandung. I built the features, model, and evaluation. A HistGradientBoosting model cut the error from 24.3 kWh (same-hour-last-week baseline) to 4.9 kWh MAE, about 3.4% of average load.</p>
@@ -346,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <div class="tags"><span>Real-time feedback</span><span>LED</span><span>Audio</span></div>
       </article>
       <article class="proj" data-c="sw">
+        <img class="shot render" src="assets/img/3d/tree.webp" alt="3D illustration of a voxel tree" loading="lazy">
         <div class="top mono"><span data-i18n="t_game">2D game</span><span>2025</span></div>
         <h3>Petualangan Hijau</h3>
         <p data-i18n="p_hijau">Educational adventure game in Java 21. Players sort waste into organic, inorganic, and hazardous bins, trade it at a waste bank for seedlings, and plant trees to prevent floods. An environment meter tracks how clean the village gets.</p>
@@ -540,7 +553,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div>
         <span class="mono kicker" style="color:var(--accent)" data-i18n="status">Open to internships</span>
         <h2 data-i18n="ct_h">Looking for a team that ships hardware, AI, or web products.</h2>
-        <p class="ilink" style="color:#b9b9c3"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ct_p">Based in Bekasi and Purwakarta, West Java. Email gets the fastest reply.</span></p>
+        <p class="ilink" style="color:var(--ink-2)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ct_p">Based in Bekasi and Purwakarta, West Java. Email gets the fastest reply.</span></p>
       </div>
       <ul>
         <li><a href="mailto:randy@upi.edu"><span class="cl"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span><span>randy@upi.edu</span></a></li>
