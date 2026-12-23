@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta property="og:image" content="https://randkurn.xyz/assets/img/randy-og.jpg">
 <meta name="theme-color" content="#111113">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Randy Kurniawan · AI &amp; Game Development</title>
@@ -233,6 +234,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .proj{padding:20px}
   .contact{padding:28px 20px}
 }
+
+.hero-photo{position:absolute;right:0;top:56px;width:340px}
+.hero-photo .portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid var(--line-2)}
+.hero-photo .keys{position:absolute;left:-150px;bottom:-56px;width:260px;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.55))}
+@media (max-width:1180px){.hero-photo{position:relative;top:auto;right:auto;width:min(100%,300px);margin:0 0 32px}.hero-photo .keys{width:170px;left:auto;right:-36px;bottom:-28px}}
+@media (max-width:560px){.hero-photo{width:220px;margin-bottom:28px}.hero-photo .keys{width:130px;right:-28px;bottom:-22px}}
 </style>
 </head>
 <body>
@@ -275,7 +282,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main id="top">
 <div class="wrap hero">
-  <img class="hero-3d" src="assets/img/3d/code.webp" alt="" width="1000" height="625">
+  <div class="hero-photo">
+    <img class="portrait" src="assets/img/randy.webp" alt="Muhammad Randy Kurniawan" width="720" height="900">
+    <img class="keys" src="assets/img/3d/code.webp" alt="" width="1000" height="625">
+  </div>
   <span class="status mono"><i class="dot"></i><span data-i18n="status">Open to internships</span></span>
   <h1 class="me">Muhammad Randy Kurniawan</h1>
   <p class="typeline" aria-live="polite"><span data-i18n="type_pre">I build</span> <span id="typed" class="typed">2D games in Java</span><span class="caret" aria-hidden="true"></span></p>
