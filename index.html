@@ -214,12 +214,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 ::selection{background:var(--accent);color:var(--paper)}
 .hero{position:relative}
 .hero h1.me,.typeline{max-width:640px}
-.hero-3d{position:absolute;right:0;top:72px;width:460px;pointer-events:none;filter:drop-shadow(0 24px 32px rgba(0,0,0,.5))}
-.featured .render{position:absolute;right:-20px;bottom:-28px;width:68%;filter:drop-shadow(0 20px 28px rgba(0,0,0,.5))}
+.hero-3d{position:absolute;right:0;top:72px;width:460px;height:auto;pointer-events:none;filter:drop-shadow(0 24px 32px rgba(0,0,0,.5))}
+.featured .render{position:absolute;right:-20px;bottom:-28px;width:68%;height:auto;filter:drop-shadow(0 20px 28px rgba(0,0,0,.5))}
 .proj .shot.render{object-fit:contain;background:var(--dark);padding:8px}
 @media (max-width:1180px){.hero-3d{display:none}}
 .facts{position:relative;z-index:1}
 @media (max-width:900px){.hero-3d{display:none}.featured .render{position:static;width:100%;margin-top:8px}}
+@media (max-width:560px){
+  .facts{margin-top:40px}
+  .facts div{padding:16px}
+  .facts strong{font-size:19px;line-height:1.2;margin-bottom:4px}
+  .facts span{font-size:12.5px;line-height:1.45}
+  .featured .visual{padding:24px;min-height:0!important;justify-content:flex-start;gap:16px}
+  .featured .render{width:80%;max-width:300px;margin:0;align-self:center}
+  .metrics{grid-template-columns:repeat(3,1fr);gap:12px}
+  .metrics b{font-size:24px}
+  .metrics span{font-size:11px}
+  .proj{padding:20px}
+  .contact{padding:28px 20px}
+}
 </style>
 </head>
 <body>
