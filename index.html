@@ -15,9 +15,9 @@
 <style>
 @font-face{font-family:Plex;font-weight:100 700;src:url(assets/font/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:PlexMono;src:url(assets/font/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--bg:#fbfbfa;--up:#fff;--ink:#17191c;--mid:#50565e;--line:#dfe1e3;--ac:#1d5bd1;--btn:#17191c;--btnk:#fff;--g0:#e8eaec;--g:29,91,209}
-:root[data-t=d]{color-scheme:dark;--bg:#141517;--up:#1c1e21;--ink:#ecedef;--mid:#a3a9b1;--line:#2d3035;--ac:#8db5ff;--btn:#ecedef;--btnk:#141517;--g0:#25282c;--g:141,181,255}
-@media(prefers-color-scheme:dark){:root:not([data-t=l]){color-scheme:dark;--bg:#141517;--up:#1c1e21;--ink:#ecedef;--mid:#a3a9b1;--line:#2d3035;--ac:#8db5ff;--btn:#ecedef;--btnk:#141517;--g0:#25282c;--g:141,181,255}}
+:root{color-scheme:light;--bg:#eef3f1;--up:#fbfdfc;--ink:#10292d;--mid:#48605f;--line:#cddad6;--ac:#b23c0e;--btn:#10292d;--btnk:#fff;--g0:#dbe5e2;--g:217,84,30}
+:root[data-t=d]{color-scheme:dark;--bg:#0c2529;--up:#133338;--ink:#f5efe4;--mid:#a9bfbb;--line:#23474b;--ac:#ffa662;--btn:#ff9a52;--btnk:#17120c;--g0:#17393e;--g:255,154,82}
+@media(prefers-color-scheme:dark){:root:not([data-t=l]){color-scheme:dark;--bg:#0c2529;--up:#133338;--ink:#f5efe4;--mid:#a9bfbb;--line:#23474b;--ac:#ffa662;--btn:#ff9a52;--btnk:#17120c;--g0:#17393e;--g:255,154,82}}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.6 Plex,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
@@ -25,16 +25,17 @@ img{display:block;max-width:100%;height:auto}ul,ol{list-style:none;padding:0}but
 a{color:var(--ac);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
 .w{width:min(1080px,100% - 48px);margin:auto}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .w{height:64px;display:flex;align-items:center;gap:28px}
 header a{color:var(--mid);text-decoration:none;font-size:15px;padding:10px 0}header a:hover,header a.on{color:var(--ink)}header a.on{box-shadow:0 1px 0 var(--ink)}
 .me{font-weight:600;font-size:17px!important;color:var(--ink)!important;margin-right:auto}
 .sw{display:flex;gap:4px}.sw button{min-width:44px;height:44px;border-radius:8px;font-size:15px;color:var(--mid);display:grid;place-items:center;transition:background-color .15s,color .15s}.sw button:hover{background:var(--g0);color:var(--ink)}
 .sw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center;padding:88px 0 80px}
-h1{font-size:clamp(38px,5.4vw,60px);line-height:1.06;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
-.ro{font-size:clamp(21px,2.4vw,26px);color:var(--mid);margin:14px 0 22px;line-height:1.3}
-.hero p.i{max-width:56ch;font-size:18px}.hero img{border-radius:12px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%}
+.sea{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;background:linear-gradient(var(--bg) 20%,#ef7d3c 63%,var(--bg) 66%)}#gl{position:absolute;inset:0;width:100%;height:100%}.sea .w{position:relative}
+.hero{padding-top:clamp(40px,9vh,104px);max-width:640px}
+.ab{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:56px 0 72px}.ab img{width:168px;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:12px}.ab p{font-size:20px;line-height:1.55;max-width:60ch}
+h1{font-size:clamp(40px,6.4vw,80px);line-height:1.06;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.ro{font-size:clamp(21px,2.4vw,26px);color:var(--ink);margin:14px 0 22px;line-height:1.3}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .b{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;background:var(--up);transition:border-color .15s,background-color .15s,transform .15s}.b:hover{border-color:var(--mid)}.b:active{transform:scale(.98)}.b.p{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
 section{border-top:1px solid var(--line);padding:72px 0}h2{font-size:30px;line-height:1.15;letter-spacing:-.015em;font-weight:600;margin-bottom:36px}h3{font-size:19px;line-height:1.35;font-weight:600}
@@ -49,7 +50,7 @@ dl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:1
 .gh{margin-top:48px}.gr{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:12px}.gr i{aspect-ratio:1;border-radius:2px;background:var(--g0)}.gr .l1{background:rgba(var(--g),.35)}.gr .l2{background:rgba(var(--g),.55)}.gr .l3{background:rgba(var(--g),.78)}.gr .l4{background:rgb(var(--g))}
 .ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.ed p{margin-top:4px}
 .ct p{max-width:58ch;font-size:18px}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mid);font-size:15px}
-@media(max-width:820px){body{font-size:16.500px}.w{width:calc(100% - 40px)}header .w{gap:16px}header nav{display:none}.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0 56px}.hero img{width:132px;order:-1;aspect-ratio:1}section{padding:52px 0}h2{font-size:27px;margin-bottom:26px}.xp li,dl div{grid-template-columns:minmax(0,1fr);gap:3px}.pj{gap:48px}.pj article{grid-template-columns:minmax(0,1fr);gap:18px}.ot li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.ot p{grid-row:2;grid-column:1/-1}.ed{grid-template-columns:minmax(0,1fr);gap:26px}.gr i:nth-child(-n+182){display:none}}
+@media(max-width:820px){body{font-size:16.500px}.w{width:calc(100% - 40px)}header .w{gap:16px}header nav{display:none}.hero{padding-top:32px}.hero .go{margin-top:20px;gap:8px}.hero .b{padding:0 13px;font-size:15px}.ab{grid-template-columns:minmax(0,1fr);padding:32px 0 48px}.ab img{width:112px}.ab p{font-size:18px}section{padding:52px 0}h2{font-size:27px;margin-bottom:26px}.xp li,dl div{grid-template-columns:minmax(0,1fr);gap:3px}.pj{gap:48px}.pj article{grid-template-columns:minmax(0,1fr);gap:18px}.ot li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.ot p{grid-row:2;grid-column:1/-1}.ed{grid-template-columns:minmax(0,1fr);gap:26px}.gr i:nth-child(-n+182){display:none}}
 @media(min-width:821px){header nav{display:flex;gap:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header,.gh{display:none}}
@@ -57,11 +58,12 @@ dl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:1
 <body id="top">
 <header><div class="w"><a class="me" href="#top">Randy Kurniawan</a><nav aria-label="Main"><a href="#experience" data-id="Pengalaman">Experience</a><a href="#projects" data-id="Proyek">Projects</a><a href="#skills" data-id="Keahlian">Skills</a><a href="#contact" data-id="Kontak">Contact</a></nav>
 <div class="sw"><button id="lg" aria-label="Ganti ke Bahasa Indonesia">ID</button><button id="th" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a6.500 6.500 0 0010 10z"/></svg></button></div></div></header>
-<main class="w">
-<div class="hero"><div><h1>Muhammad Randy Kurniawan</h1><p class="ro">Software Developer</p>
-<p class="i" data-id="Aku membuat backend web, dashboard, dan alat berbasis machine learning. Aku kuliah Mekatronika dan Kecerdasan Buatan di Universitas Pendidikan Indonesia, dan siap untuk magang atau posisi junior mulai Januari 2027.">I build web backends, dashboards, and machine learning tools. I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, and I am available for internships and junior roles from January 2027.</p>
+<div class="sea" id="sea"><canvas id="gl" aria-hidden="true"></canvas><div class="w"><div class="hero"><div><h1>Muhammad Randy Kurniawan</h1><p class="ro">Software Developer</p>
+
 <div class="go"><a class="b p" href="assets/cv/CV-General_Muhammad_Randy_Kurniawan.pdf" target="_blank" rel="noopener" data-id="Lihat CV">View CV</a><a class="b" href="https://github.com/randkurn" target="_blank" rel="noopener">GitHub</a><a class="b" href="https://www.linkedin.com/in/randkurn" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="mailto:randy@upi.edu">Email</a></div></div>
-<img src="assets/img/randy.webp" alt="Muhammad Randy Kurniawan"></div>
+</div></div>
+</div>
+<main class="w"><div class="ab"><img src="assets/img/randy.webp" alt="Muhammad Randy Kurniawan"><p class="i" data-id="Aku membuat backend web, dashboard, dan alat berbasis machine learning. Aku kuliah Mekatronika dan Kecerdasan Buatan di Universitas Pendidikan Indonesia, dan siap untuk magang atau posisi junior mulai Januari 2027.">I build web backends, dashboards, and machine learning tools. I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, and I am available for internships and junior roles from January 2027.</p></div>
 <section id="experience"><h2 data-id="Pengalaman">Experience</h2><ul class="xp">
 <li><time>Jul 2025 to <span data-id="sekarang">now</span></time><div><h3>Freelance Web Developer</h3><p data-id="Membuat dan merawat website Laravel dan MySQL untuk lebih dari 5 klien, dari brief pertama sampai rilis.">Build and maintain Laravel and MySQL websites for more than 5 clients, from the first brief to launch.</p></div></li>
 <li><time>Feb 2026 to <span data-id="sekarang">now</span></time><div><h3><span data-id="Ketua Departemen Kominfo">Head of Communication</span><span class="at">HIMATRONIKA-AI</span></h3><p data-id="Memimpin tim 5 orang dan menulis buku SOP departemen.">Lead a team of 5 and wrote the department SOP book.</p></div></li>
@@ -95,6 +97,54 @@ const setL=l=>{lang=l;R.lang=l;T.forEach(e=>e.innerHTML=l==='id'?e.dataset.id:e.
 $('lg').onclick=()=>setL(lang==='id'?'en':'id');
 let s;try{s=localStorage.l}catch(e){}if((s||(navigator.language||'').slice(0,2))==='id')setL('id');
 $('th').onclick=()=>{const d=R.dataset.t?R.dataset.t==='d':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.t=d?'l':'d';try{localStorage.theme=R.dataset.t}catch(e){}};
+// hero scene: a desk standing on a calm sea, the sun goes down as you scroll
+(()=>{const c=$('gl'),g=c.getContext('webgl',{antialias:false});if(!g)return c.remove();
+const F=`precision highp float;uniform vec2 R;uniform float T,S,N;uniform vec3 B;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){return n(p)*.5+n(p*2.1+3.)*.3+n(p*4.3+7.)*.2;}
+const float H=.36;
+float bx(vec2 p,vec2 c,vec2 b){vec2 d=abs(p-c)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+vec3 sky(vec2 p,vec2 s,float r,float px){float y=clamp((p.y-H)/(1.-H),0.,1.);
+ vec3 a=mix(mix(vec3(1.,.62,.34),vec3(1.,.76,.45),N),mix(vec3(.98,.80,.66),vec3(.86,.38,.18),N),smoothstep(0.,.24,y));
+ a=mix(a,B,smoothstep(.12,.52,y));
+ a=mix(a,mix(vec3(.80,.35,.20),vec3(.36,.16,.13),N),S*.55*(1.-y));
+ float d=length(p-s);a+=vec3(.42,.17,.05)*exp(-max(d-r,0.)*5.5)*(1.-.82*(1.-N))*(1.-S*.5);
+ vec3 su=mix(mix(vec3(.93,.32,.12),vec3(1.,.55,.20),clamp((p.y-s.y)/r*.5+.5,0.,1.)),mix(vec3(1.,.47,.19),vec3(1.,.87,.56),clamp((p.y-s.y)/r*.5+.5,0.,1.)),N);
+ a=mix(a,su,smoothstep(px,-px,d-r));
+ float w=fb(vec2(p.x*1.6+T*.012,p.y*13.));a=mix(a,mix(vec3(1.,.90,.80),vec3(.50,.20,.14),N),smoothstep(.56,.80,w)*.6*smoothstep(.0,.06,p.y-H)*smoothstep(.62,.2,y));return a;}
+vec4 desk(vec2 q,float px){float d=bx(q,vec2(0.,.50),vec2(.72,.022));d=min(d,bx(q,vec2(-.64,.22),vec2(.022,.30)));d=min(d,bx(q,vec2(.64,.22),vec2(.022,.30)));d=min(d,bx(q,vec2(.46,.40),vec2(.17,.09)));
+ d=min(d,bx(q,vec2(-.10,.58),vec2(.03,.07)));d=min(d,bx(q,vec2(-.10,.53),vec2(.13,.012)));d=min(d,bx(q,vec2(-.10,.86),vec2(.36,.225))-.015);
+ d=min(d,bx(q,vec2(.42,.58),vec2(.045,.06)));
+ float L=length(q-vec2(-.55,.86))-.018;vec2 e=q-vec2(-.55,.53);d=min(d,bx(q,vec2(-.55,.70),vec2(.012,.18)));d=min(d,max(length((q-vec2(-.50,.90))*vec2(1.,1.4))-.10,.88-q.y));d=min(d,L);
+ vec3 k=vec3(.055,.085,.09);float sc=bx(q,vec2(-.10,.86),vec2(.33,.195));
+ vec2 u=(q-vec2(-.40,.68))/vec2(.60,.36);float row=floor((1.-u.y)*9.),fy=fract((1.-u.y)*9.);float a=h(vec2(row,3.)),ind=floor(h(vec2(row,9.))*3.)*.07+.07,len=.18+a*.5;
+ float ty=clamp((mod(T*1.1,14.)-row)*1.,0.,1.);float ln=step(.32,fy)*step(fy,.68)*step(ind,u.x)*step(u.x,ind+len*ty)*step(.5,row)*step(row,7.5);
+ vec3 lc=a<.35?vec3(1.,.62,.32):a<.7?vec3(.62,.90,.84):vec3(.96,.93,.86);
+ k=mix(k,mix(vec3(.05,.20,.22),lc,ln),smoothstep(px,-px,sc));return vec4(k,smoothstep(px,-px,d));}
+void main(){vec2 p=gl_FragCoord.xy/R.y;float as=R.x/R.y,px=1.2/R.y;bool m=as<.95;
+ vec2 s=vec2(m?as*.5:as*.70,H+(m?.075:.17)-S*.42);float r=m?min(.17,as*.36):.235;
+ float z=m?min(.17,as*.33):.235;vec2 o=vec2(m?as*.5:as*.70,H-.075);vec3 c;
+ if(p.y>H)c=sky(p,s,r,px);else{float d=H-p.y,k=1./(d+.035);
+  float w=fb(vec2(p.x*k*.55+T*.05,k*1.9+T*.16))-.5,w2=n(vec2(p.x*k*1.3-T*.1,k*5.-T*.3))-.5;
+  vec2 q=vec2(p.x+(w*.10+w2*.03)*(.25+d*1.8),H+d*(1.05+w*1.1));c=sky(q,s,r,.02);
+  vec3 dp=mix(vec3(.62,.76,.74),vec3(.03,.13,.15),N);c=mix(c,dp,.22+.62*smoothstep(0.,.34,d)+w2*.14);
+  c=mix(c,B,smoothstep(.20,.355,d));}
+ float gl=exp(-length((p-o)/z-vec2(-.1,.86))*2.6)*N*.10;
+ if(p.y<o.y){float d=o.y-p.y;float w=sin(d*210.-T*1.5+n(p*30.)*5.)*.008*(.4+d*9.);vec4 t=desk(vec2(p.x+w-o.x,d*1.04)/z,px/z*3.);c=mix(c,mix(t.rgb,c,.25),t.a*.62*smoothstep(.30,.04,d));
+ }else{vec4 t=desk((p-o)/z,px/z);c=mix(c,t.rgb,t.a);}
+ float rg=length((p-o)*vec2(1.,5.))/z;c+=.05*smoothstep(.10,0.,abs(fract(rg*1.4-T*.10)-.5))*smoothstep(1.9,.6,rg)*step(p.y,H);
+ c+=vec3(.2,.6,.6)*gl;c+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.035*smoothstep(0.,.05,p.y);
+ gl_FragColor=vec4(c,1.);}`;
+const P=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,F]]){const h=g.createShader(t);g.shaderSource(h,x);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(h));return c.remove()}g.attachShader(P,h)}
+g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');g.vertexAttribPointer(g.getAttribLocation(P,'a'),2,g.FLOAT,false,0,0);
+const u=n=>g.getUniformLocation(P,n),uR=u('R'),uT=u('T'),uS=u('S'),uN=u('N'),uB=u('B'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mq=matchMedia('(prefers-color-scheme:dark)');
+const isD=()=>R.dataset.t?R.dataset.t==='d':mq.matches,DK=[12,37,41],LT=[238,243,241];let N=+isD(),S=0,vis=true,raf=0,last=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.viewport(0,0,c.width,c.height);kick()};
+const draw=t=>{raf=0;if(!rm&&t-last<30){kick();return}last=t;const G=+isD();N=rm?G:Math.abs(G-N)<.01?G:N+(G-N)*.12;const s=Math.min(1,scrollY/c.clientHeight*1.15);S+=(s-S)*(rm?1:.18);
+ g.uniform2f(uR,c.width,c.height);g.uniform1f(uT,rm?13:(t/1000)%1800);g.uniform1f(uS,S);g.uniform1f(uN,N);g.uniform3fv(uB,DK.map((x,i)=>(LT[i]+(x-LT[i])*N)/255));g.drawArrays(g.TRIANGLES,0,3);if(!rm)kick()};
+const kick=()=>{if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(draw)};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(c);document.addEventListener('visibilitychange',kick);addEventListener('scroll',()=>rm&&kick(),{passive:true});mq.addEventListener('change',kick);$('th').addEventListener('click',kick);new ResizeObserver(size).observe(c)})();
 $('cp').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('randy@upi.edu')}catch(e){ok=0}$('cp').textContent=ok?(lang==='id'?'Tersalin':'Copied'):'randy@upi.edu';setTimeout(()=>$('cp').textContent=lang==='id'?'Salin email':'Copy email',1600)};
 const A=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(v=>v.forEach(x=>{const a=A.find(a=>a.hash==='#'+x.target.id);a&&a.classList.toggle('on',x.isIntersecting)}),{rootMargin:'-30% 0px -69% 0px'});document.querySelectorAll('section').forEach(e=>io.observe(e));
 fetch('https://github-contributions-api.jogruber.de/v4/randkurn?y=last').then(r=>r.json()).then(d=>{const c=d.contributions.slice(-364);if(!c.length)return;$('gn').textContent=c.reduce((a,x)=>a+x.count,0);$('gr').innerHTML=c.map(x=>`<i class="l${x.level}"></i>`).join('');$('gh').hidden=false}).catch(()=>{});
